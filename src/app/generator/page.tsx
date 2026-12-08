@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { AdSlot } from "@/components/AdSlot";
+import { ComboGenerator } from "@/components/generator/ComboGenerator";
+import { draws } from "@/lib/lotto/data";
+import { frequency } from "@/lib/lotto/stats";
+
+const HOT_NUMBER_COUNT = 10;
+
+export const metadata: Metadata = {
+  title: "로또 번호 조합기 - 홀짝·합계·빈출 번호 조건으로 번호 생성",
+  description: "홀짝 비율, 합계 구간, 빈출 번호 포함 개수, 연속번호 여부를 골라 조건에 맞는 로또 번호 조합 5개를 만들어 드립니다.",
+  alternates: { canonical: "/generator" },
+};
+
+export default function GeneratorPage() {
+  const hotNumbers = frequency(draws).slice(0, HOT_NUMBER_COUNT).map((c) => c.number);
+  return (
+    <div className="space-y-6">
+      <header>
+        <h1 className="text-2xl font-extrabold">조건으로 번호 만들기</h1>
+        <p className="mt-2 text-sm text-zinc-600">원하는 조건을 고르면 그 조건을 모두 만족하는 조합을 무작위로 만듭니다.</p>
+      </header>
+      <ComboGenerator hotNumbers={hotNumbers} />
+      <AdSlot name="generator-bottom" />
+    </div>
+  );
+}
