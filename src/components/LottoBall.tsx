@@ -9,15 +9,21 @@ const SIZE_CLASS = {
 interface LottoBallProps {
   number: number;
   size?: keyof typeof SIZE_CLASS;
-  /** false 면 흐리게(맞추지 못한 번호 표시용) */
+  /** false 면 색 없이 테두리만(맞추지 못한 번호 표시용). 투명도 대신 써서 글자 대비를 지킨다 */
   highlighted?: boolean;
 }
 
+const BASE_CLASS = "inline-flex shrink-0 items-center justify-center rounded-full font-bold tabular-nums";
+const MUTED_CLASS = "border border-zinc-300 bg-white text-zinc-500";
+
 export function LottoBall({ number, size = "md", highlighted = true }: LottoBallProps) {
+  if (!highlighted) {
+    return <span className={`${BASE_CLASS} ${SIZE_CLASS[size]} ${MUTED_CLASS}`}>{number}</span>;
+  }
   const color = ballColor(number);
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-full font-bold tabular-nums ${SIZE_CLASS[size]} ${highlighted ? "" : "opacity-30"}`}
+      className={`${BASE_CLASS} ${SIZE_CLASS[size]}`}
       style={{ backgroundColor: color.background, color: color.text }}
     >
       {number}

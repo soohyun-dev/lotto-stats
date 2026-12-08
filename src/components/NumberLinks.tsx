@@ -12,8 +12,10 @@ export function NumberLinks({ numbers, size = "md" }: NumberLinksProps) {
     <ul className="flex flex-wrap gap-1.5">
       {numbers.map((n) => (
         <li key={n}>
-          <Link href={`/number/${n}`} aria-label={`${n}번 통계`}>
+          <Link href={`/number/${n}`}>
             <LottoBall number={n} size={size} />
+            {/* 보이는 숫자를 그대로 이름 앞에 두어 음성 명령("6 누르기")과 맞춘다 */}
+            <span className="sr-only"> 번 통계 보기</span>
           </Link>
         </li>
       ))}
