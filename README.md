@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 로또 통계 연구소
 
-## Getting Started
+로또 6/45 회차별 당첨번호·당첨금 조회, 번호 통계, 재미용 번호 추천을 제공하는 정적 웹사이트입니다.
+핵심 기능은 **"내 번호로 1회부터 샀다면?" 시뮬레이터**입니다.
 
-First, run the development server:
+- 로그인·회원가입·사용자 DB 없음. 입력값은 브라우저 안에서만 계산하고 저장하지 않습니다.
+- 서버 비용 0원: 빌드 시 정적 생성 + Vercel 무료 플랜. 시뮬레이터 등 계산은 모두 브라우저에서 합니다.
+- 모든 추천 기능은 재미용이며 당첨 확률과 무관합니다.
+
+## 페이지
+
+| 경로 | 내용 |
+| --- | --- |
+| `/` | 최신 회차 당첨번호·1등 당첨금, 다음 추첨까지 남은 시간, 빈출 번호 TOP 10 |
+| `/simulator` | 번호 6개로 1회부터(또는 최근 10년·태어난 해부터) 매주 1게임씩 샀을 때 결과 |
+| `/simulator/{번호}[_10y\|_b1990]` | 공유 링크. 같은 결과와 OG 이미지 카드 |
+| `/round/[회차]` | 당첨번호, 등수별 당첨자 수·당첨금, 이전·다음 회차 |
+| `/number/[1~45]` | 번호별 출현 횟수·순위, 마지막 출현, 함께 자주 나온 번호 |
+| `/stats` | 기간별 출현 순위, 미출현 번호, 번호 쌍, 홀짝·저고·합계·연속번호 분포 |
+| `/check` | 내 조합이 과거 1·2등이었던 회차 |
+| `/dream`, `/dream/[slug]` | 꿈해몽과 꿈마다 정해지는 번호 |
+| `/today` | 생년월일·띠·별자리·MBTI와 오늘 날짜로 정해지는 번호 |
+| `/generator` | 홀짝·합계·빈출 개수·연속번호 조건으로 조합 생성 |
+| `/tax` | 당첨금 실수령액 계산기 |
+| `/about` | 데이터 출처, 갱신 시점, 면책 |
+
+## 기술 스택
+
+Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 · Recharts · Vitest · GitHub Actions · Vercel
+
+## 개발
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm test             # 단위 테스트
+npm run lint
+npm run build        # 정적 생성 (회차·번호·꿈 페이지 전부)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 데이터
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`data/lotto.json` 에 1회부터 최신 회차까지 한 줄에 한 회차씩 저장합니다.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```json
+{"round":1253,"date":"2026-12-05","numbers":[6,12,16,20,32,41],"bonus":18,
+ "winners":[16,89,3799,167446,2664568],"prizes":[1681434985,50380075,1180265,50000,5000],"totalSales":115131506000}
+```
 
-## Learn More
+- `winners` / `prizes`: 1~5등 당첨자 수와 1인당 당첨금(원). 당첨자가 없던 등수는 당첨금 0.
 
-To learn more about Next.js, take a look at the following resources:
+### 수집
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+공식 공개 API가 없어 동행복권 결과 페이지가 쓰는 내부 JSON 주소를 씁니다(비공식이라 바뀔 수 있음).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run fetch:full    # 1회~최신 전체를 새로 받기 (최초 1회, 호출 간 1초 대기)
+npm run fetch:update  # 새 회차만 받아 뒤에 붙이기
+```
 
-## Deploy on Vercel
+- 응답이 JSON이 아니면(대기열·차단 페이지) 저장하지 않고 실패합니다.
+- 번호 6개가 1~45의 서로 다른 수인지, 보너스가 겹치지 않는지, 회차가 빈틈없이 이어지는지 검증합니다.
+- 동행복권 서버는 새 연결의 절반가량이 연결 단계에서 응답하지 않아, 짧은 연결 타임아웃으로 여러 번 재시도합니다.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 자동 갱신
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`.github/workflows/update-lotto.yml` 이 매주 일요일 09:00 KST에 `fetch:update` → 테스트 → 바뀐 데이터 커밋을 합니다.
+커밋이 올라가면 Vercel이 자동으로 다시 배포합니다. 실패하면 데이터를 건드리지 않고 작업이 실패하며
+GitHub 알림이 옵니다. 사이트는 기존 데이터로 계속 동작합니다. Actions 탭에서 수동 실행(workflow_dispatch)도 할 수 있습니다.
+
+## 배포 (Vercel)
+
+1. vercel.com → Add New → Project → 이 GitHub 저장소 Import (설정은 기본값 그대로)
+2. 직접 산 도메인을 연결하면 환경 변수 `NEXT_PUBLIC_SITE_URL=https://도메인` 을 넣습니다.
+   넣지 않으면 Vercel 운영 도메인(`VERCEL_PROJECT_PRODUCTION_URL`)을 사이트맵·OG 주소에 씁니다.
+
+### 환경 변수
+
+| 이름 | 설명 |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | 사이트 주소(선택). 사이트맵·canonical·OG 이미지 절대 주소에 사용 |
+| `NEXT_PUBLIC_ADS_ENABLED` | `true` 면 광고 자리(`AdSlot`)를 표시. 기본은 숨김 |
+
+## 설정 위치
+
+- 세율·비과세 기준: `src/config/tax.ts` (동행복권 당첨자 안내 기준)
+- 꿈해몽 데이터: `src/data/dreams.ts` — 항목을 추가하면 페이지와 사이트맵이 늘어납니다
+- 사이트 이름·메뉴·면책 문구: `src/lib/site.ts`
+
+## 라이선스
+
+- OG 이미지용 폰트: Noto Sans KR (SIL Open Font License 1.1, `assets/fonts/OFL.txt`)
