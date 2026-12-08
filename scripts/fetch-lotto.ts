@@ -38,8 +38,8 @@ async function collectRange(from: number, to: number): Promise<Draw[]> {
   let m: number | null;
   const tried = new Set<number>();
   while ((m = missing()) !== null) {
-    // 가장 작은 빠진 회차가 결과 범위 안에 들어가도록 조금 뒤를 중심으로 요청
-    let center = Math.min(m + 4, to);
+    // center 조회는 center-5 ~ center+4 를 돌려준다(확인함). 빠진 첫 회차부터 10개가 오도록 +5 를 중심으로 요청
+    let center = Math.min(m + 5, to);
     if (tried.has(center)) center = m;
     if (tried.has(center)) throw new Error(`${m}회를 받을 수 없음`);
     tried.add(center);

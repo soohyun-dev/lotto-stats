@@ -1,3 +1,4 @@
+import https from "node:https";
 import type { RawDraw } from "../../src/lib/lotto/types";
 
 const BASE = "https://www.dhlottery.co.kr/lt645";
@@ -7,6 +8,7 @@ const HEADERS = {
   Referer: "https://www.dhlottery.co.kr/lt645/result",
   Accept: "application/json, text/javascript, */*; q=0.01",
   "X-Requested-With": "XMLHttpRequest",
+  Connection: "keep-alive",
 };
 
 /** JSON 이 아닌 응답(대기열·차단 페이지 등). 재시도하지 않고 즉시 실패시킨다. */
@@ -19,27 +21,73 @@ export class NotJsonError extends Error {
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+export interface HttpResponse {
+  status: number;
+  contentType: string | null;
+  body: string;
+}
+
+const agent = new https.Agent({ keepAlive: true, maxSockets: 1 });
+
 /**
- * 연결 타임아웃이 자주 나므로 네트워크 오류·5xx 는 재시도한다.
- * JSON 이 아닌 응답은 재시도하지 않는다(차단 상태에서 호출을 늘리지 않기 위해).
+ * node:https 로 GET. 연결 단계가 connectTimeoutMs 안에 끝나지 않으면 소켓을 버리고 실패시킨다.
+ * (내장 fetch 는 멈춘 연결 시도를 붙잡고 있어 재시도가 의미 없어지는 문제가 있었다)
  */
-async function getJson(url: string, { retries = 6, timeoutMs = 20000 } = {}): Promise<unknown> {
+function httpsGet(url: string, connectTimeoutMs: number, totalTimeoutMs: number): Promise<HttpResponse> {
+  return new Promise((resolve, reject) => {
+    const req = https.get(url, { headers: HEADERS, agent }, (res) => {
+      const chunks: Buffer[] = [];
+      res.on("data", (c: Buffer) => chunks.push(c));
+      res.on("end", () => {
+        clearTimeout(total);
+        resolve({
+          status: res.statusCode ?? 0,
+          contentType: (res.headers["content-type"] as string | undefined) ?? null,
+          body: Buffer.concat(chunks).toString("utf8"),
+        });
+      });
+      res.on("error", reject);
+    });
+    const fail = (msg: string) => {
+      req.destroy(new Error(msg));
+    };
+    const total = setTimeout(() => fail(`응답 ${totalTimeoutMs}ms 초과`), totalTimeoutMs);
+    req.on("socket", (socket) => {
+      if (!socket.connecting) return; // keep-alive 로 재사용된 소켓
+      const t = setTimeout(() => fail(`연결 ${connectTimeoutMs}ms 초과`), connectTimeoutMs);
+      socket.once("connect", () => clearTimeout(t));
+      socket.once("close", () => clearTimeout(t));
+    });
+    req.on("error", (err) => {
+      clearTimeout(total);
+      reject(err);
+    });
+  });
+}
+
+/** 테스트에서 바꿔 끼울 수 있게 transport 를 객체로 둔다 */
+export const transport = { get: httpsGet };
+
+/**
+ * 동행복권 서버는 새 연결의 절반 정도가 연결 단계에서 응답이 없다(2026-12 확인, 성공 시 연결은 수십 ms).
+ * 그래서 연결 타임아웃을 짧게 잡고 여러 번 재시도한다. 한 번 연결되면 keep-alive 로 재사용된다.
+ * 네트워크 오류·5xx 는 재시도하고, JSON 이 아닌 응답은 재시도하지 않는다(차단 상태에서 호출을 늘리지 않기 위해).
+ */
+async function getJson(url: string, { retries = 15, connectTimeoutMs = 4000, totalTimeoutMs = 20000 } = {}): Promise<unknown> {
   let lastErr: unknown;
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
-      const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(timeoutMs), redirect: "follow" });
-      const ct = res.headers.get("content-type");
+      const res = await transport.get(url, connectTimeoutMs, totalTimeoutMs);
       if (res.status >= 500) throw new Error(`HTTP ${res.status}`);
-      if (!ct || !ct.toLowerCase().includes("application/json")) {
-        const text = await res.text();
-        throw new NotJsonError(url, ct, text.slice(0, 300));
+      if (!res.contentType || !res.contentType.toLowerCase().includes("application/json")) {
+        throw new NotJsonError(url, res.contentType, res.body.slice(0, 300));
       }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();
+      if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
+      return JSON.parse(res.body);
     } catch (err) {
       if (err instanceof NotJsonError) throw err;
       lastErr = err;
-      const wait = Math.min(2000 * attempt, 10000);
+      const wait = Math.min(500 * attempt, 3000);
       console.warn(`  요청 실패(${attempt}/${retries}): ${(err as Error).message} → ${wait / 1000}초 후 재시도`);
       await sleep(wait);
     }
