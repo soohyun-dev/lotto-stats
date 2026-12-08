@@ -81,9 +81,19 @@ GitHub 알림이 옵니다. 사이트는 기존 데이터로 계속 동작합니
 | 이름 | 설명 |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | 사이트 주소(선택). 사이트맵·canonical·OG 이미지 절대 주소에 사용 |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | 구글 서치콘솔 HTML 태그 확인 코드(content 값) |
+| `NEXT_PUBLIC_NAVER_SITE_VERIFICATION` | 네이버 서치어드바이저 HTML 태그 확인 코드(content 값) |
+| `NEXT_PUBLIC_BING_SITE_VERIFICATION` | 빙 웹마스터 도구 확인 코드(msvalidate.01 content 값) |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | 애드센스 게시자 ID(`ca-pub-…`). 넣으면 사이트 확인 메타 태그·광고 스크립트·`/ads.txt` 가 켜짐 |
 | `NEXT_PUBLIC_ADSENSE_SLOT` | 디스플레이 광고 단위 ID. 넣으면 `AdSlot` 자리에 광고 단위 표시 |
 | `NEXT_PUBLIC_ADS_ENABLED` | `true` 면 광고 자리(`AdSlot`)를 표시. 기본은 숨김 |
+
+## 검색엔진 등록
+
+1. **구글 서치콘솔**: 속성 추가(URL 접두어) → HTML 태그 방식의 content 값을 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` 에 넣고 재배포 → 확인 → Sitemaps 에 `sitemap.xml` 제출
+2. **네이버 서치어드바이저**: 사이트 등록 → HTML 태그 content 값을 `NEXT_PUBLIC_NAVER_SITE_VERIFICATION` 에 넣고 재배포 → 확인 →
+   요청 > 사이트맵 제출(`sitemap.xml`), RSS 제출(`rss.xml`)
+3. **빙**: 웹마스터 도구에서 구글 서치콘솔 가져오기 또는 `NEXT_PUBLIC_BING_SITE_VERIFICATION`
 
 ## 광고 (Google AdSense)
 
