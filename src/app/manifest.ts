@@ -1,0 +1,20 @@
+import type { MetadataRoute } from "next";
+import { LOGO_COLORS } from "@/components/LogoMark";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: SITE_NAME,
+    short_name: "로또통계",
+    description: SITE_DESCRIPTION,
+    start_url: "/",
+    display: "standalone",
+    background_color: "#ffffff",
+    theme_color: LOGO_COLORS.background,
+    lang: "ko-KR",
+    icons: [
+      { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
+      { src: "/apple-icon", sizes: "180x180", type: "image/png" },
+    ],
+  };
+}

@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { NAV_ITEMS, SITE_NAME } from "@/lib/site";
+import { LogoMark } from "./LogoMark";
 
 export function SiteHeader() {
   return (
     <header className="border-b border-zinc-200 bg-white">
       <div className="mx-auto max-w-3xl px-4">
         <div className="flex h-14 items-center">
-          <Link href="/" className="text-lg font-bold text-zinc-900">
+          <Link href="/" className="flex items-center gap-2 text-lg font-bold text-zinc-900">
+            <LogoMark size={28} />
             {SITE_NAME}
           </Link>
         </div>
