@@ -26,10 +26,7 @@ export const TAX_CONFIG: TaxConfig = {
   incomeTaxRateHigh: 0.3,
   /** 지방소득세 = 소득세의 10% */
   localTaxRatio: 0.1,
-  /**
-   * 당첨된 복권 구입비(1,000원)를 필요경비로 빼는지.
-   * 법령 원문으로 확인하지 못해 확인 전까지 빼지 않는다(실수령액이 220~330원 적게 나오는 쪽).
-   */
+  /** 당첨된 복권 구입비(1,000원)를 필요경비로 빼는지. 빼지 않기로 결정(2026-12-08). */
   deductTicketPrice: false,
   ticketPrice: 1_000,
 };
