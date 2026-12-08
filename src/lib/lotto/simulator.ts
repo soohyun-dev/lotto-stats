@@ -185,3 +185,12 @@ export function periodLabel(period: Period): string {
   if (period.kind === "years") return `최근 ${period.years}년`;
   return `${period.year}년부터`;
 }
+
+/* ---------- 1·2등 이력 ---------- */
+
+const TOP_PRIZE_LOWEST_RANK = 2;
+
+/** 이 번호가 1등 또는 2등이었던 회차 (최근 순) */
+export function topPrizeHistory(result: SimulationResult): Win[] {
+  return result.wins.filter((w) => w.rank <= TOP_PRIZE_LOWEST_RANK);
+}

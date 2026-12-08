@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import realData from "../../../data/lotto.json";
-import { decodeShare, encodeShare, isValidTicket, periodStartRound, rankOf, simulate } from "./simulator";
+import { decodeShare, encodeShare, isValidTicket, periodStartRound, rankOf, simulate, topPrizeHistory } from "./simulator";
 import type { Draw } from "./types";
 
 const real = realData as Draw[];
@@ -136,5 +136,15 @@ describe("공유 코드", () => {
   it("isValidTicket", () => {
     expect(isValidTicket(T)).toBe(true);
     expect(isValidTicket([1, 2, 3, 4, 5, 6.5])).toBe(false);
+  });
+});
+
+describe("topPrizeHistory", () => {
+  it("1·2등만 최근 순으로", () => {
+    expect(topPrizeHistory(simulate(D, T)).map((w) => [w.round, w.rank])).toEqual([[2, 2], [1, 1]]);
+  });
+  it("실제 데이터: 262회 번호는 262회 1등", () => {
+    const history = topPrizeHistory(simulate(real, [9, 12, 24, 25, 29, 31]));
+    expect(history.some((w) => w.round === 262 && w.rank === 1 && w.prize === 4_518_741_600)).toBe(true);
   });
 });
