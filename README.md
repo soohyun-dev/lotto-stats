@@ -81,7 +81,17 @@ GitHub 알림이 옵니다. 사이트는 기존 데이터로 계속 동작합니
 | 이름 | 설명 |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | 사이트 주소(선택). 사이트맵·canonical·OG 이미지 절대 주소에 사용 |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | 애드센스 게시자 ID(`ca-pub-…`). 넣으면 사이트 확인 메타 태그·광고 스크립트·`/ads.txt` 가 켜짐 |
+| `NEXT_PUBLIC_ADSENSE_SLOT` | 디스플레이 광고 단위 ID. 넣으면 `AdSlot` 자리에 광고 단위 표시 |
 | `NEXT_PUBLIC_ADS_ENABLED` | `true` 면 광고 자리(`AdSlot`)를 표시. 기본은 숨김 |
+
+## 광고 (Google AdSense)
+
+1. 애드센스는 직접 소유한 도메인만 등록할 수 있습니다(`*.vercel.app` 불가). 도메인을 연결하고 `NEXT_PUBLIC_SITE_URL` 을 설정합니다.
+2. adsense.google.com 에서 사이트를 추가하고, 받은 게시자 ID 를 `NEXT_PUBLIC_ADSENSE_CLIENT` 에 넣어 재배포합니다.
+   사이트 확인 메타 태그와 `/ads.txt` 가 자동으로 나갑니다.
+3. 승인 후 디스플레이 광고 단위를 만들어 `NEXT_PUBLIC_ADSENSE_SLOT`, `NEXT_PUBLIC_ADS_ENABLED=true` 를 넣습니다.
+4. 유럽(EEA·영국) 방문자에게 광고를 보이려면 애드센스 > 개인 정보 보호 및 메시지에서 동의 메시지(CMP)를 켭니다.
 
 ## 설정 위치
 

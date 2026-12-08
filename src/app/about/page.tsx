@@ -42,7 +42,11 @@ export default function AboutPage() {
       <Section title="개인정보">
         <p>
           회원가입이나 로그인이 없고, 입력한 번호·생년월일 등은 브라우저 안에서만 계산에 쓰이며 서버로 보내거나 저장하지 않습니다.
-          공유 링크에는 고른 번호만 주소에 담깁니다.
+          공유 링크에는 고른 번호만 주소에 담깁니다. 광고와 쿠키에 관한 내용은{" "}
+          <Link href="/privacy" className="underline">
+            개인정보처리방침
+          </Link>
+          을 확인하세요.
         </p>
       </Section>
 

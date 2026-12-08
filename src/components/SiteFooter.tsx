@@ -14,6 +14,10 @@ export function SiteFooter() {
           <Link href="/about" className="underline">
             소개·면책
           </Link>
+          <span className="mx-2">·</span>
+          <Link href="/privacy" className="underline">
+            개인정보처리방침
+          </Link>
           <span className="mx-2">·</span>© {SITE_NAME}
         </p>
       </div>
