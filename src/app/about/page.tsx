@@ -21,8 +21,8 @@ export default function AboutPage() {
 
       <Section title="데이터 출처와 갱신">
         <p>
-          당첨번호와 등수별 당첨자 수·당첨금은 동행복권이 공개하는 추첨 결과를 가져와 저장합니다. 매주 일요일 오전 9시(한국
-          시간)에 새 회차를 자동으로 추가하며, 현재 {latestDraw.round}회({formatDateKo(latestDraw.date)} 추첨)까지 반영되어
+          당첨번호와 등수별 당첨자 수·당첨금은 동행복권이 공개하는 추첨 결과를 가져와 저장합니다. 매주 토요일 밤 10시(한국
+          시간)에 새 회차를 자동으로 추가하며(집계가 늦으면 일요일 오전), 현재 {latestDraw.round}회({formatDateKo(latestDraw.date)} 추첨)까지 반영되어
           있습니다.
         </p>
         <p>자동 갱신이 실패하면 기존 데이터가 그대로 표시됩니다. 정확한 당첨 정보는 반드시 동행복권 공식 사이트에서 확인하세요.</p>

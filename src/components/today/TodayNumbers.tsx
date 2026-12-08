@@ -4,7 +4,8 @@ import { useState, useSyncExternalStore } from "react";
 import { FunDisclaimer } from "@/components/FunDisclaimer";
 import { NumberLinks } from "@/components/NumberLinks";
 import { formatDateKo } from "@/lib/format";
-import { isValidBirthDate, MBTI_TYPES, todayFortune, todayKst, type Mbti } from "@/lib/fortune";
+import { todayKst } from "@/lib/date";
+import { isValidBirthDate, MBTI_TYPES, todayFortune, type Mbti } from "@/lib/fortune";
 
 const MIN_BIRTH_DATE = "1920-01-01";
 

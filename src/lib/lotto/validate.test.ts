@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appendDraws, normalizeRaw, validateDataset, validateDraw, ValidationError } from "./validate";
+import { appendDraws, assertFresh, isPrizeDataReady, normalizeRaw, validateDataset, validateDraw, ValidationError } from "./validate";
 import type { Draw, RawDraw } from "./types";
 
 // 실제 1회 응답(동행복권)에서 사용 필드만 옮김
@@ -76,5 +76,20 @@ describe("appendDraws", () => {
   it("원본 배열을 바꾸지 않는다", () => {
     appendDraws(base, [draw(3, "2002-12-21")]);
     expect(base).toHaveLength(2);
+  });
+});
+
+describe("isPrizeDataReady", () => {
+  it("5등 당첨자·당첨금·판매금액이 있으면 집계 완료", () => expect(isPrizeDataReady(draw(1, "2002-12-07"))).toBe(true));
+  it("집계 전(0)이면 false", () => {
+    expect(isPrizeDataReady({ ...draw(1, "x"), winners: [0, 0, 0, 0, 0] })).toBe(false);
+    expect(isPrizeDataReady({ ...draw(1, "x"), totalSales: 0 })).toBe(false);
+  });
+});
+
+describe("assertFresh", () => {
+  it("7일 이내면 통과, 8일이면 실패", () => {
+    expect(() => assertFresh("2026-12-05", "2026-12-12")).not.toThrow();
+    expect(() => assertFresh("2026-12-05", "2026-12-13")).toThrow(/멈춰/);
   });
 });

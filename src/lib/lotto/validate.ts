@@ -1,3 +1,4 @@
+import { daysBetween } from "../date";
 import type { Draw, RawDraw } from "./types";
 
 export class ValidationError extends Error {
@@ -60,6 +61,25 @@ export function validateDraw(draw: Draw): void {
     throw new ValidationError(`${round}회: 보너스 범위 밖: ${String(bonus)}`);
   }
   if (numbers.includes(bonus)) throw new ValidationError(`${round}회: 보너스가 당첨번호와 겹침`);
+}
+
+/**
+ * 당첨금 집계가 끝났는지. 추첨 직후에는 당첨번호만 있고 당첨자 수·금액이 0일 수 있다.
+ * 5등은 매 회차 수십만 명이 나오므로 0이면 집계 전으로 본다.
+ */
+export function isPrizeDataReady(draw: Draw): boolean {
+  const FIFTH = 4;
+  return draw.winners[FIFTH] > 0 && draw.prizes[FIFTH] > 0 && draw.totalSales > 0;
+}
+
+/** 마지막 회차 추첨일이 이보다 오래되면 갱신이 멈춘 것으로 본다 (매주 추첨) */
+export const MAX_DATA_AGE_DAYS = 7;
+
+export function assertFresh(lastDrawDate: string, today: string): void {
+  const age = daysBetween(lastDrawDate, today);
+  if (age > MAX_DATA_AGE_DAYS) {
+    throw new ValidationError(`데이터가 ${age}일 전 추첨(${lastDrawDate})에서 멈춰 있음. 새 회차를 받지 못했다.`);
+  }
 }
 
 /** 전체 데이터가 1회부터 빈틈없이 이어지고 각 회차가 유효한지 확인 */

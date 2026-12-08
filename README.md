@@ -64,7 +64,9 @@ npm run fetch:update  # 새 회차만 받아 뒤에 붙이기
 
 ### 자동 갱신
 
-`.github/workflows/update-lotto.yml` 이 매주 일요일 09:00 KST에 `fetch:update` → 테스트 → 바뀐 데이터 커밋을 합니다.
+`.github/workflows/update-lotto.yml` 이 매주 **토요일 22:00 KST**(추첨 20:35 직후)에 `fetch:update` → 테스트 → 바뀐 데이터 커밋을 합니다.
+당첨금 집계가 아직이면 그 회차는 저장하지 않고 **일요일 09:00 KST** 재시도 때 받습니다. 일요일에도 지난주 회차를 받지 못하면
+(마지막 추첨일이 7일 넘게 지나면) 작업이 실패해 알림이 옵니다.
 커밋이 올라가면 Vercel이 자동으로 다시 배포합니다. 실패하면 데이터를 건드리지 않고 작업이 실패하며
 GitHub 알림이 옵니다. 사이트는 기존 데이터로 계속 동작합니다. Actions 탭에서 수동 실행(workflow_dispatch)도 할 수 있습니다.
 

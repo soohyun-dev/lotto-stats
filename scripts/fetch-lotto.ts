@@ -7,7 +7,8 @@
 import { readFile, writeFile, rename } from "node:fs/promises";
 import path from "node:path";
 import { fetchAround, fetchLatest, sleep } from "./lib/dhlottery";
-import { appendDraws, normalizeRaw, validateDataset } from "../src/lib/lotto/validate";
+import { todayKst } from "../src/lib/date";
+import { appendDraws, assertFresh, isPrizeDataReady, normalizeRaw, validateDataset } from "../src/lib/lotto/validate";
 import type { Draw } from "../src/lib/lotto/types";
 
 const DATA_FILE = path.resolve(__dirname, "../data/lotto.json");
@@ -75,21 +76,38 @@ async function main() {
   }
 
   const existing = await readExisting();
+  const merged = await appendNewDraws(existing, latest);
+  // 새 회차를 못 받은 채 일주일이 넘으면 실패시켜 알림이 오게 한다
+  assertFresh(merged[merged.length - 1].date, todayKst(new Date()));
+}
+
+/** 새 회차 중 당첨금 집계가 끝난 것만 붙여 저장한다. 집계 전이면 다음 실행으로 미룬다. */
+async function appendNewDraws(existing: Draw[], latest: Draw): Promise<Draw[]> {
   const last = existing[existing.length - 1].round;
   if (latest.round <= last) {
     console.log(`새 회차 없음 (보유 마지막 ${last}회)`);
-    return;
+    return existing;
   }
-  let incoming: Draw[];
-  if (latest.round === last + 1) {
-    incoming = [latest];
-  } else {
-    await sleep(DELAY_MS);
-    incoming = await collectRange(last + 1, latest.round);
+  const fetched = latest.round === last + 1 ? [latest] : await collectAfterDelay(last + 1, latest.round);
+  const ready = takeWhile(fetched, isPrizeDataReady);
+  if (ready.length < fetched.length) {
+    console.log(`${fetched[ready.length].round}회는 당첨금 집계 전이라 다음 실행 때 받는다`);
   }
-  const merged = appendDraws(existing, incoming);
+  if (!ready.length) return existing;
+  const merged = appendDraws(existing, ready);
   await writeData(merged);
-  console.log(`추가 완료: ${incoming.map((d) => d.round).join(", ")}회 → 총 ${merged.length}회차`);
+  console.log(`추가 완료: ${ready.map((d) => d.round).join(", ")}회 → 총 ${merged.length}회차`);
+  return merged;
+}
+
+async function collectAfterDelay(from: number, to: number): Promise<Draw[]> {
+  await sleep(DELAY_MS);
+  return collectRange(from, to);
+}
+
+function takeWhile<T>(items: T[], predicate: (item: T) => boolean): T[] {
+  const index = items.findIndex((item) => !predicate(item));
+  return index === -1 ? items : items.slice(0, index);
 }
 
 main().catch((err) => {

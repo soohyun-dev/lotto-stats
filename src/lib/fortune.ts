@@ -38,13 +38,6 @@ export const MBTI_TYPES = [
 ] as const;
 export type Mbti = (typeof MBTI_TYPES)[number];
 
-const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
-
-/** 한국 시간 기준 오늘 날짜 "YYYY-MM-DD" */
-export function todayKst(now: Date): string {
-  return new Date(now.getTime() + KST_OFFSET_MS).toISOString().slice(0, 10);
-}
-
 export interface FortuneInput {
   /** "YYYY-MM-DD" */
   birthDate: string;

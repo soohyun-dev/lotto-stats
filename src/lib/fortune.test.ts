@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chineseZodiac, isValidBirthDate, todayFortune, todayKst, westernZodiac } from "./fortune";
+import { chineseZodiac, isValidBirthDate, todayFortune, westernZodiac } from "./fortune";
 import { isValidTicket } from "./lotto/simulator";
 
 describe("띠", () => {
@@ -16,13 +16,6 @@ describe("별자리 경계", () => {
     [1, 1, "염소자리"], [1, 19, "염소자리"], [1, 20, "물병자리"], [2, 18, "물병자리"], [2, 19, "물고기자리"],
     [3, 21, "양자리"], [7, 23, "사자자리"], [8, 22, "사자자리"], [12, 24, "사수자리"], [12, 25, "염소자리"], [12, 31, "염소자리"],
   ])("%i월 %i일 → %s", (m, d, sign) => expect(westernZodiac(m, d)).toBe(sign));
-});
-
-describe("todayKst", () => {
-  it("UTC 15시 이후는 한국 날짜로 다음 날", () => {
-    expect(todayKst(new Date("2026-12-08T14:59:59Z"))).toBe("2026-12-08");
-    expect(todayKst(new Date("2026-12-08T15:00:00Z"))).toBe("2026-12-09");
-  });
 });
 
 describe("todayFortune", () => {
