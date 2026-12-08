@@ -1,16 +1,8 @@
 import Link from "next/link";
 import { BallRow } from "@/components/LottoBall";
 import { formatCount, formatDateKo, formatSignedPercent, formatWon, formatWonShort } from "@/lib/format";
+import { PRIZE_RANKS, RANK_RULES } from "@/lib/lotto/ranks";
 import type { Match, SimulationResult, Win } from "@/lib/lotto/simulator";
-
-const RANKS = [1, 2, 3, 4, 5] as const;
-const RANK_RULES: Record<(typeof RANKS)[number], string> = {
-  1: "6개 일치",
-  2: "5개 + 보너스",
-  3: "5개 일치",
-  4: "4개 일치",
-  5: "3개 일치",
-};
 /** 당첨 내역에 개별로 보여줄 최저 등수 (5등은 너무 많아 횟수만) */
 const LISTED_LOWEST_RANK = 4;
 
@@ -77,7 +69,7 @@ function RankTable({ result }: { result: SimulationResult }) {
           </tr>
         </thead>
         <tbody>
-          {RANKS.map((rank) => (
+          {PRIZE_RANKS.map((rank) => (
             <tr key={rank} className="border-b border-zinc-100">
               <td className="py-2 font-semibold">{rank}등</td>
               <td className="py-2 text-zinc-500">{RANK_RULES[rank]}</td>
