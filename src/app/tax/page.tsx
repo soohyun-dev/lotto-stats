@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { AdSlot } from "@/components/AdSlot";
 import { TaxCalculator, type PrizePreset } from "@/components/tax/TaxCalculator";
 import { TAX_CONFIG } from "@/config/tax";
@@ -7,11 +8,12 @@ import { latestDraw } from "@/lib/lotto/data";
 
 const PRESET_RANKS = [1, 2, 3] as const;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "로또 당첨금 실수령액 계산기 - 세금 22%·33% 자동 계산",
-  description: "로또 당첨금을 넣으면 소득세와 지방소득세를 빼고 실제로 받는 금액을 계산합니다. 200만원 이하 비과세, 3억 이하 22%, 3억 초과분 33%.",
-  alternates: { canonical: "/tax" },
-};
+  description:
+    "로또 당첨금을 넣으면 소득세와 지방소득세를 빼고 실제로 받는 금액을 계산합니다. 200만원 이하 비과세, 3억 이하 22%, 3억 초과분 33%.",
+  path: "/tax",
+});
 
 export default function TaxPage() {
   const presets: PrizePreset[] = PRESET_RANKS.filter((rank) => latestDraw.winners[rank - 1] > 0).map((rank) => ({

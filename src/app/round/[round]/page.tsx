@@ -10,6 +10,7 @@ import { formatDateKo, formatWonShort } from "@/lib/format";
 import { draws, findDraw, latestDraw } from "@/lib/lotto/data";
 import { encodeShare } from "@/lib/lotto/simulator";
 import type { Draw } from "@/lib/lotto/types";
+import { pageMetadata } from "@/lib/metadata";
 import { parseRouteInt } from "@/lib/params";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
 
@@ -30,11 +31,11 @@ function firstPrizeSummary(draw: Draw) {
 
 export async function generateMetadata({ params }: PageProps<"/round/[round]">): Promise<Metadata> {
   const draw = drawFromParams((await params).round);
-  return {
+  return pageMetadata({
     title: `로또 ${draw.round}회 당첨번호·당첨금`,
     description: `로또 ${draw.round}회(${formatDateKo(draw.date)}) 당첨번호 ${draw.numbers.join(", ")}, 보너스 ${draw.bonus}. ${firstPrizeSummary(draw)}. 등수별 당첨자 수와 당첨금.`,
-    alternates: { canonical: `/round/${draw.round}` },
-  };
+    path: `/round/${draw.round}`,
+  });
 }
 
 export default async function RoundPage({ params }: PageProps<"/round/[round]">) {

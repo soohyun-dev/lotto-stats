@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { GapList } from "@/components/stats/GapList";
@@ -9,12 +10,12 @@ import { gaps } from "@/lib/lotto/stats";
 
 const GAP_LIMIT = 10;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "로또 번호 통계 - 출현 횟수 순위·미출현 번호·홀짝 비율",
   description:
     "로또 6/45 전 회차 번호별 출현 횟수 순위, 오래 안 나온 번호, 같이 자주 나온 번호 쌍, 홀짝·저고 비율, 합계 구간, 연속번호 통계. 전체·최근 100회·50회·10회.",
-  alternates: { canonical: "/stats" },
-};
+  path: "/stats",
+});
 
 export default function StatsPage() {
   const periods = buildPeriodStats(draws);

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { FunDisclaimer } from "@/components/FunDisclaimer";
 import { DREAMS } from "@/data/dreams";
 import { dreamsByCategory } from "@/lib/dreams";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "꿈해몽 로또번호 - 돼지꿈·용꿈·조상꿈 해몽과 번호",
-  description: `돼지꿈, 용꿈, 불꿈, 조상꿈 등 ${DREAMS.length}가지 꿈의 해몽과 꿈마다 정해지는 재미용 로또 번호.`,
-  alternates: { canonical: "/dream" },
-};
+  description:
+    `돼지꿈, 용꿈, 불꿈, 조상꿈 등 ${DREAMS.length}가지 꿈의 해몽과 꿈마다 정해지는 재미용 로또 번호.`,
+  path: "/dream",
+});
 
 export default function DreamIndexPage() {
   return (

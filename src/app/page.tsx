@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { DrawHeadline } from "@/components/DrawHeadline";
@@ -7,8 +8,17 @@ import { NumberLinks } from "@/components/NumberLinks";
 import { formatCount, formatWonShort } from "@/lib/format";
 import { draws, latestDraw } from "@/lib/lotto/data";
 import { frequency } from "@/lib/lotto/stats";
+import { pageMetadata } from "@/lib/metadata";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 
 const TOP_FREQUENT = 10;
+
+export const metadata: Metadata = pageMetadata({
+  title: `${SITE_NAME} - 로또 당첨번호·통계·시뮬레이터`,
+  description: SITE_DESCRIPTION,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   const topNumbers = frequency(draws).slice(0, TOP_FREQUENT);

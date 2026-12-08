@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { formatDateKo } from "@/lib/format";
 import { latestDraw } from "@/lib/lotto/data";
 import { FUN_DISCLAIMER, SITE_NAME } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "소개·데이터 출처·면책",
-  description: `${SITE_NAME}의 데이터 출처, 갱신 시점, 개인정보 처리, 면책 안내.`,
-  alternates: { canonical: "/about" },
-};
+  description:
+    `${SITE_NAME}의 데이터 출처, 갱신 시점, 개인정보 처리, 면책 안내.`,
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

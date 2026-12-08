@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { AdSlot } from "@/components/AdSlot";
 import { TicketHistoryChecker } from "@/components/check/TicketHistoryChecker";
 import { latestDraw } from "@/lib/lotto/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "내 로또 번호 1등 이력 조회 - 과거 1등·2등 당첨 확인",
-  description: "로또 번호 6개를 고르면 1회부터 최신 회차까지 그 조합이 1등이나 2등에 당첨된 적이 있는지 바로 확인합니다.",
-  alternates: { canonical: "/check" },
-};
+  description:
+    "로또 번호 6개를 고르면 1회부터 최신 회차까지 그 조합이 1등이나 2등에 당첨된 적이 있는지 바로 확인합니다.",
+  path: "/check",
+});
 
 export default function CheckPage() {
   return (

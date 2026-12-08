@@ -1,3 +1,4 @@
+import { logoDataUri } from "@/components/LogoMark";
 import { SITE_NAME } from "@/lib/site";
 import { OgBall } from "./OgBall";
 
@@ -27,7 +28,12 @@ export function SiteCard({ eyebrow = SITE_NAME, title, subtitle, numbers, bonus 
         fontFamily: "NotoSansKR",
       }}
     >
-      <div style={{ fontSize: 36, color: COLORS.muted }}>{eyebrow}</div>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 36, color: COLORS.muted }}>
+        {/* satori(ImageResponse) 는 next/image 를 지원하지 않아 img 를 쓴다 */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logoDataUri()} width={52} height={52} alt="" />
+        {eyebrow}
+      </div>
       <div style={{ fontSize: 72, marginTop: 16 }}>{title}</div>
       {subtitle && <div style={{ fontSize: 34, marginTop: 12, color: COLORS.muted }}>{subtitle}</div>}
       {numbers && (

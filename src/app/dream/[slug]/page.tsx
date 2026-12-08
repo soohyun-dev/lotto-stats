@@ -8,6 +8,7 @@ import { NumberLinks } from "@/components/NumberLinks";
 import { DREAMS, type Dream } from "@/data/dreams";
 import { categoryLabel, dreamNumbers, findDream, relatedDreams } from "@/lib/dreams";
 import { encodeShare } from "@/lib/lotto/simulator";
+import { pageMetadata } from "@/lib/metadata";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/structuredData";
 
 export function generateStaticParams() {
@@ -22,11 +23,12 @@ function dreamFromParams(slug: string): Dream {
 
 export async function generateMetadata({ params }: PageProps<"/dream/[slug]">): Promise<Metadata> {
   const dream = dreamFromParams((await params).slug);
-  return {
+  return pageMetadata({
     title: `${dream.name} 로또번호 해몽`,
     description: `${dream.name} 해몽: ${dream.summary}. ${dream.interpretation[0]} ${dream.name}으로 정해지는 재미용 로또 번호도 확인하세요.`,
-    alternates: { canonical: `/dream/${dream.slug}` },
-  };
+    path: `/dream/${dream.slug}`,
+    type: "article",
+  });
 }
 
 export default async function DreamPage({ params }: PageProps<"/dream/[slug]">) {

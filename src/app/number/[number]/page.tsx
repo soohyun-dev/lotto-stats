@@ -8,6 +8,7 @@ import { NumberLinks } from "@/components/NumberLinks";
 import { formatDateKo, formatPercent } from "@/lib/format";
 import { draws, findDraw } from "@/lib/lotto/data";
 import { NUMBERS, numberDetail, recent, type NumberDetail } from "@/lib/lotto/stats";
+import { pageMetadata } from "@/lib/metadata";
 import { parseRouteInt } from "@/lib/params";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
 
@@ -28,11 +29,11 @@ function numberFromParams(value: string): number {
 export async function generateMetadata({ params }: PageProps<"/number/[number]">): Promise<Metadata> {
   const n = numberFromParams((await params).number);
   const detail = numberDetail(draws, n);
-  return {
+  return pageMetadata({
     title: `로또 ${n}번 출현 횟수·통계`,
     description: `로또 ${n}번은 1~${draws.length}회 동안 ${detail.count}번 나와 출현 순위 ${detail.rank}위. 마지막 출현 ${detail.lastRound ?? "-"}회, 함께 자주 나온 번호까지.`,
-    alternates: { canonical: `/number/${n}` },
-  };
+    path: `/number/${n}`,
+  });
 }
 
 export default async function NumberPage({ params }: PageProps<"/number/[number]">) {
