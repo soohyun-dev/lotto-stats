@@ -3,7 +3,7 @@ import { ballColor } from "@/lib/lotto/ballColor";
 const SIZE_CLASS = {
   sm: "h-7 w-7 text-xs",
   md: "h-9 w-9 text-sm",
-  lg: "h-11 w-11 text-base",
+  lg: "h-9 w-9 text-sm sm:h-11 sm:w-11 sm:text-base",
 } as const;
 
 interface LottoBallProps {
