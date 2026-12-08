@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { DrawHeadline } from "@/components/DrawHeadline";
+import { JsonLd } from "@/components/JsonLd";
 import { NumberLinks } from "@/components/NumberLinks";
 import { PrizeTable } from "@/components/PrizeTable";
 import { formatDateKo, formatWonShort } from "@/lib/format";
@@ -10,6 +11,7 @@ import { draws, findDraw, latestDraw } from "@/lib/lotto/data";
 import { encodeShare } from "@/lib/lotto/simulator";
 import type { Draw } from "@/lib/lotto/types";
 import { parseRouteInt } from "@/lib/params";
+import { breadcrumbJsonLd } from "@/lib/structuredData";
 
 export function generateStaticParams() {
   return draws.map((d) => ({ round: String(d.round) }));
@@ -64,6 +66,7 @@ export default async function RoundPage({ params }: PageProps<"/round/[round]">)
 
       <AdSlot name="round-bottom" />
       <RoundNavigation round={draw.round} />
+      <JsonLd data={breadcrumbJsonLd([{ name: `${draw.round}회`, path: `/round/${draw.round}` }])} />
     </div>
   );
 }

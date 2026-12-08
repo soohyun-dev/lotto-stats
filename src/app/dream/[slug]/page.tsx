@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { FunDisclaimer } from "@/components/FunDisclaimer";
+import { JsonLd } from "@/components/JsonLd";
 import { NumberLinks } from "@/components/NumberLinks";
 import { DREAMS, type Dream } from "@/data/dreams";
 import { categoryLabel, dreamNumbers, findDream, relatedDreams } from "@/lib/dreams";
 import { encodeShare } from "@/lib/lotto/simulator";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/structuredData";
 
 export function generateStaticParams() {
   return DREAMS.map((d) => ({ slug: d.slug }));
@@ -80,6 +82,15 @@ export default async function DreamPage({ params }: PageProps<"/dream/[slug]">) 
           </ul>
         </section>
       )}
+      <JsonLd
+        data={articleJsonLd({ headline: `${dream.name} 해몽과 로또번호`, description: dream.summary, path: `/dream/${dream.slug}` })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "꿈해몽", path: "/dream" },
+          { name: dream.name, path: `/dream/${dream.slug}` },
+        ])}
+      />
     </article>
   );
 }

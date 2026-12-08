@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
+import { JsonLd } from "@/components/JsonLd";
 import { LottoBall } from "@/components/LottoBall";
 import { NumberLinks } from "@/components/NumberLinks";
 import { formatDateKo, formatPercent } from "@/lib/format";
 import { draws, findDraw } from "@/lib/lotto/data";
 import { NUMBERS, numberDetail, recent, type NumberDetail } from "@/lib/lotto/stats";
 import { parseRouteInt } from "@/lib/params";
+import { breadcrumbJsonLd } from "@/lib/structuredData";
 
 const RECENT_WINDOW = 100;
 const COMPANION_LIMIT = 10;
@@ -75,6 +77,12 @@ export default async function NumberPage({ params }: PageProps<"/number/[number]
           </Link>
         </p>
       </section>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "통계", path: "/stats" },
+          { name: `${n}번`, path: `/number/${n}` },
+        ])}
+      />
     </div>
   );
 }
