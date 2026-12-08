@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchAround, fetchLatest, NotJsonError, transport } from "./dhlottery";
+import { fetchAround, fetchLatest, NotJsonError, transport, type HttpResponse } from "./dhlottery";
 
 const realGet = transport.get;
 afterEach(() => {
@@ -7,8 +7,8 @@ afterEach(() => {
 });
 
 const respond = (body: string, contentType: string, status = 200) => {
-  const f = vi.fn(async (_url: string) => ({ status, contentType, body }));
-  transport.get = f as unknown as typeof transport.get;
+  const f = vi.fn<(url: string) => Promise<HttpResponse>>(async () => ({ status, contentType, body }));
+  transport.get = f;
   return f;
 };
 
