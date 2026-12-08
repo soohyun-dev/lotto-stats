@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
-import { JsonLd } from "@/components/JsonLd";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LottoBall } from "@/components/LottoBall";
 import { NumberLinks } from "@/components/NumberLinks";
 import { formatDateKo, formatPercent } from "@/lib/format";
@@ -10,7 +10,6 @@ import { draws, findDraw } from "@/lib/lotto/data";
 import { NUMBERS, numberDetail, recent, type NumberDetail } from "@/lib/lotto/stats";
 import { pageMetadata } from "@/lib/metadata";
 import { parseRouteInt } from "@/lib/params";
-import { breadcrumbJsonLd } from "@/lib/structuredData";
 
 const RECENT_WINDOW = 100;
 const COMPANION_LIMIT = 10;
@@ -43,6 +42,7 @@ export default async function NumberPage({ params }: PageProps<"/number/[number]
 
   return (
     <div className="space-y-8">
+      <Breadcrumbs trail={[{ name: "통계", path: "/stats" }, { name: `${n}번`, path: `/number/${n}` }]} />
       <header className="flex items-center gap-4">
         <LottoBall number={n} size="lg" />
         <div>
@@ -51,6 +51,7 @@ export default async function NumberPage({ params }: PageProps<"/number/[number]
         </div>
       </header>
 
+      <NumberSummary detail={detail} recentCount={recentCount} />
       <NumberFacts detail={detail} recentCount={recentCount} />
 
       <section className="space-y-2">
@@ -78,13 +79,24 @@ export default async function NumberPage({ params }: PageProps<"/number/[number]
           </Link>
         </p>
       </section>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "통계", path: "/stats" },
-          { name: `${n}번`, path: `/number/${n}` },
-        ])}
-      />
     </div>
+  );
+}
+
+function NumberSummary({ detail, recentCount }: { detail: NumberDetail; recentCount: number }) {
+  const expectedPerWindow = (RECENT_WINDOW * 6) / NUMBERS.length;
+  const recentTrend = recentCount > expectedPerWindow ? "평균보다 자주" : recentCount < expectedPerWindow ? "평균보다 드물게" : "평균만큼";
+  const lastSeen = detail.lastRound
+    ? detail.gap === 0
+      ? `가장 최근 회차인 ${detail.lastRound}회에도 나왔습니다`
+      : `마지막으로 나온 회차는 ${detail.lastRound}회로, 그 뒤 ${detail.gap}회째 나오지 않고 있습니다`
+    : "아직 한 번도 나오지 않았습니다";
+  return (
+    <p className="leading-relaxed text-zinc-700">
+      로또 {detail.number}번은 1회부터 {draws.length}회까지 당첨번호로 {detail.count}번 나와 45개 번호 중 출현 순위{" "}
+      {detail.rank}위입니다. 보너스 번호로는 {detail.bonusCount}번 나왔습니다. 최근 {RECENT_WINDOW}회 동안은 {recentCount}번
+      나와 {recentTrend} 나온 편이며, {lastSeen}.
+    </p>
   );
 }
 

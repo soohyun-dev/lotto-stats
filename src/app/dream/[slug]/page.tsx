@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FunDisclaimer } from "@/components/FunDisclaimer";
 import { JsonLd } from "@/components/JsonLd";
 import { NumberLinks } from "@/components/NumberLinks";
@@ -9,7 +10,7 @@ import { DREAMS, type Dream } from "@/data/dreams";
 import { categoryLabel, dreamNumbers, findDream, relatedDreams } from "@/lib/dreams";
 import { encodeShare } from "@/lib/lotto/simulator";
 import { pageMetadata } from "@/lib/metadata";
-import { articleJsonLd, breadcrumbJsonLd } from "@/lib/structuredData";
+import { articleJsonLd } from "@/lib/structuredData";
 
 export function generateStaticParams() {
   return DREAMS.map((d) => ({ slug: d.slug }));
@@ -39,12 +40,8 @@ export default async function DreamPage({ params }: PageProps<"/dream/[slug]">) 
   return (
     <article className="space-y-8">
       <header className="space-y-2">
-        <p className="text-sm text-zinc-500">
-          <Link href="/dream" className="hover:underline">
-            꿈해몽
-          </Link>{" "}
-          · {categoryLabel(dream.category)}
-        </p>
+        <Breadcrumbs trail={[{ name: "꿈해몽", path: "/dream" }, { name: dream.name, path: `/dream/${dream.slug}` }]} />
+        <p className="text-sm text-zinc-500">{categoryLabel(dream.category)} 꿈</p>
         <h1 className="text-2xl font-extrabold">{dream.name} 해몽과 로또번호</h1>
         <p className="text-zinc-700">{dream.summary}</p>
       </header>
@@ -86,12 +83,6 @@ export default async function DreamPage({ params }: PageProps<"/dream/[slug]">) 
       )}
       <JsonLd
         data={articleJsonLd({ headline: `${dream.name} 해몽과 로또번호`, description: dream.summary, path: `/dream/${dream.slug}` })}
-      />
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "꿈해몽", path: "/dream" },
-          { name: dream.name, path: `/dream/${dream.slug}` },
-        ])}
       />
     </article>
   );
