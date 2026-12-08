@@ -4,7 +4,7 @@ import { draws, latestDraw } from "@/lib/lotto/data";
 import { NUMBERS } from "@/lib/lotto/stats";
 import { SITE_URL } from "@/lib/site";
 
-const STATIC_PATHS = ["/", "/simulator", "/stats", "/check", "/dream", "/today", "/generator", "/tax", "/about", "/privacy"];
+const STATIC_PATHS = ["/", "/round", "/simulator", "/stats", "/check", "/dream", "/today", "/generator", "/tax", "/about", "/privacy"];
 
 /** 데이터가 갱신되는 페이지는 최신 추첨일을 lastModified 로 쓴다 */
 export default function sitemap(): MetadataRoute.Sitemap {

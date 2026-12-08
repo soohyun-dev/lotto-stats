@@ -30,6 +30,9 @@ export default function HomePage() {
         <DrawHeadline draw={latestDraw} linkTitle />
         <FirstPrize />
         <NextDrawCountdown />
+        <Link href="/round" className="block text-sm text-zinc-500 underline">
+          최근 10회 당첨번호 모아보기 →
+        </Link>
       </section>
 
       <Link href="/simulator" className="block rounded-2xl bg-zinc-900 p-5 text-white">
