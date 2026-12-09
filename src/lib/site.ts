@@ -16,6 +16,7 @@ export const NAV_ITEMS = [
   { href: "/simulator", label: "시뮬레이터" },
   { href: "/round", label: "최근 당첨번호" },
   { href: "/stats", label: "통계" },
+  { href: "/ranking", label: "당첨금 순위" },
   { href: "/check", label: "1등 이력" },
   { href: "/dream", label: "꿈해몽" },
   { href: "/today", label: "오늘의 번호" },
