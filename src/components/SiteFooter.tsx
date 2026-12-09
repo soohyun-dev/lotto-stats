@@ -3,8 +3,8 @@ import { FUN_DISCLAIMER, SITE_NAME } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-12 border-t border-zinc-200 bg-zinc-50">
-      <div className="mx-auto max-w-3xl space-y-2 px-4 py-8 text-xs leading-relaxed text-zinc-500">
+    <footer className="border-t border-line pb-24 lg:pb-0">
+      <div className="mx-auto max-w-[1440px] space-y-2 px-5 py-8 text-xs leading-relaxed text-zinc-500 lg:px-10">
         <p>
           당첨 데이터 출처: 동행복권 공개 추첨 결과. 매주 토요일 밤 자동 갱신되며, 정확한 정보는 동행복권
           공식 사이트에서 확인하세요.

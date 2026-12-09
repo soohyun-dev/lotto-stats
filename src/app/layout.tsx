@@ -3,7 +3,9 @@ import Script from "next/script";
 import { JsonLd } from "@/components/JsonLd";
 import { RSS_ALTERNATE_TYPES } from "@/lib/metadata";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { AppShell } from "@/components/shell/AppShell";
+import { formatDateKo } from "@/lib/format";
+import { latestDraw } from "@/lib/lotto/data";
 import { ADSENSE_CLIENT, ADSENSE_SCRIPT_SRC } from "@/lib/ads";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { GOOGLE_SITE_VERIFICATION, verificationMetaTags } from "@/lib/siteVerification";
@@ -43,9 +45,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="stylesheet" href={PRETENDARD_CSS} crossOrigin="anonymous" />
       </head>
       <body className="flex min-h-full flex-col bg-canvas text-ink">
-        <SiteHeader />
-        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">{children}</main>
-        <SiteFooter />
+        <AppShell dataStatus={{ latestRound: latestDraw.round, latestDrawLabel: `${formatDateKo(latestDraw.date)} 추첨` }}>
+          <main className="mx-auto w-full max-w-[1440px] px-5 pt-4 pb-10 lg:px-10 lg:pt-10">{children}</main>
+          <SiteFooter />
+        </AppShell>
         <JsonLd data={websiteJsonLd()} />
         {ADSENSE_SCRIPT_SRC && (
           <Script src={ADSENSE_SCRIPT_SRC} strategy="lazyOnload" crossOrigin="anonymous" async />
