@@ -27,7 +27,7 @@ export function PrizeRanking({ rankings }: { rankings: Record<RankingKey, Ranked
       <ol className="divide-y divide-zinc-100" aria-live="polite">
         {visible.map(({ rank, draw }) => (
           <li key={draw.round} className="flex gap-3 py-3 lg:items-center lg:px-3">
-            <span className="w-8 shrink-0 pt-0.5 text-right font-extrabold tabular-nums text-zinc-400">{rank}</span>
+            <span className="w-8 shrink-0 pt-0.5 text-right font-bold tabular-nums text-zinc-500">{rank}</span>
             <div className="min-w-0 flex-1 space-y-1.5 lg:grid lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-6 lg:space-y-0">
               <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
                 <Link href={`/round/${draw.round}`} className="font-bold hover:underline">

@@ -9,7 +9,7 @@ interface CardProps {
 
 /** 회색 바탕 위 흰 카드 */
 export function Card({ children, className = "", as: Tag = "section" }: CardProps) {
-  return <Tag className={`rounded-card bg-white p-5 lg:p-6 ${className}`}>{children}</Tag>;
+  return <Tag className={`rounded-card min-w-0 bg-white p-5 lg:p-6 ${className}`}>{children}</Tag>;
 }
 
 interface CardTitleProps {

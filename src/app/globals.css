@@ -6,7 +6,7 @@
 
   /* 디자인 기준 색 */
   --color-ink: #191f28;
-  --color-sub: #6b7684;
+  --color-sub: #5f6b78;
   --color-line: #e5e8eb;
   --color-canvas: #f2f4f6;
   --color-brand: #3182f6;
@@ -16,13 +16,13 @@
   --color-good: #03b26c;
   --color-bad: #f04452;
 
-  /* 기존 zinc 클래스가 같은 회색 단계를 쓰도록 덮어쓴다 (500 이상은 흰 바탕 글자 대비 4.5:1 이상) */
+  /* 기존 zinc 클래스가 같은 회색 단계를 쓰도록 덮어쓴다 (500 이상은 흰·회색 바탕 모두 글자 대비 4.5:1 이상) */
   --color-zinc-50: #f9fafb;
   --color-zinc-100: #f2f4f6;
   --color-zinc-200: #e5e8eb;
   --color-zinc-300: #d1d6db;
   --color-zinc-400: #8b95a1;
-  --color-zinc-500: #6b7684;
+  --color-zinc-500: #5f6b78;
   --color-zinc-600: #4e5968;
   --color-zinc-700: #333d4b;
   --color-zinc-800: #262d37;

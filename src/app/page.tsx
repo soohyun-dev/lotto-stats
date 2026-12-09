@@ -106,10 +106,10 @@ function SimulatorCta() {
   return (
     <Link href="/simulator" className="press rounded-card block bg-brand-strong p-5 text-white lg:p-6">
       <span className="block text-lg font-bold">내 번호로 1회부터 샀다면?</span>
-      <span className="mt-1 block text-sm text-white/85">
+      <span className="mt-1 block text-sm text-white">
         {formatCount(draws.length)}주 동안 매주 1,000원씩 샀을 때 얼마를 벌었을지 계산해 보세요
       </span>
-      <span className="mt-4 inline-block rounded-xl bg-white/20 px-3 py-1.5 text-sm font-semibold">시뮬레이터 열기 ›</span>
+      <span className="mt-4 inline-block rounded-xl bg-white px-3 py-1.5 text-sm font-bold text-brand-strong">시뮬레이터 열기 ›</span>
     </Link>
   );
 }

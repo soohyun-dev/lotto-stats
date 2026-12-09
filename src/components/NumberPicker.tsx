@@ -30,7 +30,6 @@ export function NumberPicker({ selected, onChange, max = TICKET_SIZE }: NumberPi
             onClick={() => toggle(n)}
             disabled={!isSelected && isFull}
             aria-pressed={isSelected}
-            aria-label={`${n}번`}
             className="flex aspect-square items-center justify-center rounded-full disabled:cursor-not-allowed"
           >
             {isSelected ? (
@@ -40,6 +39,7 @@ export function NumberPicker({ selected, onChange, max = TICKET_SIZE }: NumberPi
                 {n}
               </span>
             )}
+            <span className="sr-only"> 번</span>
           </button>
         );
       })}

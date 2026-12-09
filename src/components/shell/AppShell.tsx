@@ -115,7 +115,7 @@ function BottomTabs({ pathname, drawerOpen, onMenu }: BottomTabsProps) {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`${tabClass} ${active ? "text-ink" : "text-zinc-400"}`}
+                className={`${tabClass} ${active ? "text-ink" : "text-zinc-500"}`}
               >
                 <NavIcon name={item.icon} active={active} />
                 {item.tab}
@@ -129,7 +129,7 @@ function BottomTabs({ pathname, drawerOpen, onMenu }: BottomTabsProps) {
             onClick={onMenu}
             aria-expanded={drawerOpen}
             aria-controls="side-nav"
-            className={`${tabClass} w-full ${drawerOpen ? "text-ink" : "text-zinc-400"}`}
+            className={`${tabClass} w-full ${drawerOpen ? "text-ink" : "text-zinc-500"}`}
           >
             <MenuIcon open={drawerOpen} />
             전체

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 const TONE_CLASS = {
-  good: "bg-[#e8faf3] text-[#028a57]",
+  good: "bg-[#e8faf3] text-[#027a4c]",
   warn: "bg-[#fff4e5] text-[#b45309]",
   brand: "bg-brand-soft text-[#1b64da]",
   muted: "bg-canvas text-zinc-600",

@@ -2,7 +2,7 @@
 export const CHART_THEME = {
   series: "#3182f6",
   grid: "#e5e8eb",
-  axisText: "#6b7684",
+  axisText: "#5f6b78",
   textPrimary: "#191f28",
   surface: "#ffffff",
   barRadius: 4,
