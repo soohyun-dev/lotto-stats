@@ -1,7 +1,7 @@
 /**
  * 로또 1등 당첨 판매점 수집.
  *   npm run fetch:stores   data/stores.json 의 마지막 회차 다음부터 data/lotto.json 의 최신 회차까지 받는다.
- *                          파일이 없으면 공개 첫 회차(262회)부터 전부 받는다(약 1,000회, 20분 안팎).
+ *                          파일이 없으면 공개 첫 회차(262회)부터 전부 받는다(약 1,000회, 40분 안팎).
  * 중간에 실패해도 그때까지 받은 회차는 저장하므로 다시 실행하면 이어서 받는다. 실패하면 exit code 1.
  */
 import { readFile, rename, writeFile } from "node:fs/promises";
@@ -13,7 +13,7 @@ import type { Draw } from "../src/lib/lotto/types";
 
 const STORE_FILE = path.resolve(__dirname, "../data/stores.json");
 const LOTTO_FILE = path.resolve(__dirname, "../data/lotto.json");
-const DELAY_MS = 1000;
+const DELAY_MS = 2000;
 /** 이만큼 받을 때마다 중간 저장 */
 const SAVE_EVERY = 50;
 
