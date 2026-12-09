@@ -22,10 +22,10 @@ const TOP_FREQUENT = 10;
 const RECENT_PREVIEW = 5;
 
 const QUICK_LINKS: { href: string; icon: NavIconName; title: string; description: string }[] = [
+  { href: "/my", icon: "bookmark", title: "내 번호", description: "저장해 두고 매주 결과 확인" },
   { href: "/today", icon: "sun", title: "오늘의 번호", description: "생년월일·띠·별자리로" },
   { href: "/dream", icon: "moon", title: "꿈해몽 번호", description: "돼지꿈, 똥꿈, 조상꿈…" },
   { href: "/generator", icon: "sliders", title: "조건 추천", description: "홀짝·합계 조건으로 조합" },
-  { href: "/tax", icon: "won", title: "실수령액 계산", description: "당첨되면 세금 떼고 얼마?" },
 ];
 
 export const metadata: Metadata = pageMetadata({

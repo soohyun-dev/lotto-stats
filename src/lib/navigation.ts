@@ -1,5 +1,5 @@
 export type NavIconName =
-  | "home" | "list" | "trophy" | "check" | "chart" | "simulator" | "sun" | "moon" | "sliders" | "won";
+  | "home" | "list" | "bookmark" | "compare" | "trophy" | "check" | "chart" | "simulator" | "sun" | "moon" | "sliders" | "won";
 
 export interface NavItem {
   href: string;
@@ -20,6 +20,8 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/", label: "홈", icon: "home", tab: "홈" },
       { href: "/round", label: "최근 당첨번호", icon: "list", tab: "당첨번호" },
+      { href: "/my", label: "내 번호", icon: "bookmark" },
+      { href: "/compare", label: "회차 비교", icon: "compare" },
       { href: "/ranking", label: "역대 당첨금 순위", icon: "trophy" },
     ],
   },

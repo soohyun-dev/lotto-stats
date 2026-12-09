@@ -81,6 +81,10 @@ export default async function RoundPage({ params }: PageProps<"/round/[round]">)
         </Card>
       </div>
 
+      <Link href={`/compare?a=${draw.round}`} className="press rounded-card block bg-white p-5 font-bold">
+        {draw.round}회를 다른 회차와 비교하기 ›
+      </Link>
+
       <AdSlot name="round-bottom" />
       <RoundNavigation round={draw.round} />
     </div>

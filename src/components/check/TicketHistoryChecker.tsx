@@ -11,6 +11,7 @@ import {
   SplitLayout,
 } from "@/components/ui/SplitLayout";
 import { NumberPicker, TICKET_SIZE } from "@/components/NumberPicker";
+import { SaveTicketButton } from "@/components/myNumbers/SaveTicketButton";
 import { formatDateKo, formatWon } from "@/lib/format";
 import {
   encodeShare,
@@ -106,6 +107,7 @@ function CheckResult({ ticket, wins, closest, totalRounds }: CheckResultProps) {
         </p>
       )}
       {closest && <ClosestMatch match={closest} ticket={ticket} />}
+      <SaveTicketButton numbers={ticket} />
       <Link
         href={`/simulator/${encodeShare(ticket, { kind: "all" })}`}
         className="press rounded-card block bg-ink p-5 font-bold text-white"

@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE_NAME } from "@/lib/site";
 
-const EFFECTIVE_DATE = "2026년 12월 8일";
+const EFFECTIVE_DATE = "2026년 12월 9일";
 
 export const metadata: Metadata = pageMetadata({
   title: "개인정보처리방침",
@@ -22,6 +22,10 @@ export default function PrivacyPage() {
           {SITE_NAME}는 회원가입·로그인 기능이 없으며 이름, 연락처 등 개인을 식별할 수 있는 정보를 직접 수집하지 않습니다.
           시뮬레이터·오늘의 번호 등에 입력하는 번호와 생년월일은 이용자의 브라우저 안에서만 계산에 쓰이고 서버로 전송되거나
           저장되지 않습니다.
+        </p>
+        <p>
+          &quot;내 번호&quot;에 저장한 번호는 이용자 브라우저의 로컬 저장소(localStorage)에만 보관되며 서버로 전송되지
+          않습니다. 브라우저의 사이트 데이터를 지우거나 내 번호 화면에서 삭제하면 바로 없어집니다.
         </p>
       </DocSection>
 

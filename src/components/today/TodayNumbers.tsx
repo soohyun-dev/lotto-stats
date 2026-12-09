@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { FunDisclaimer } from "@/components/FunDisclaimer";
+import { SaveTicketButton } from "@/components/myNumbers/SaveTicketButton";
 import { NumberLinks } from "@/components/NumberLinks";
 import { ResultPlaceholder } from "@/components/ui/ResultPlaceholder";
 import {
@@ -53,7 +54,7 @@ export function TodayNumbers() {
             </select>
           </label>
           <p className="text-xs text-zinc-500">
-            입력한 정보는 이 화면에서만 쓰이고 어디에도 저장되지 않습니다.
+            입력한 생년월일과 MBTI는 이 화면에서만 쓰이고 어디에도 저장되지 않습니다.
           </p>
         </form>
         <FunDisclaimer />
@@ -69,6 +70,7 @@ export function TodayNumbers() {
             </p>
             <h2 className="text-lg font-bold">오늘의 번호</h2>
             <NumberLinks numbers={fortune.numbers} size="xl" />
+            <SaveTicketButton numbers={fortune.numbers} variant="chip-dark" />
             <p className="text-xs text-zinc-400">
               같은 날 같은 정보를 넣으면 같은 번호가 나오고, 날짜가 바뀌면
               번호도 바뀝니다.
