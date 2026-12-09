@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BallRow } from "@/components/LottoBall";
+import { Card, CardTitle } from "@/components/ui/Card";
 import { formatCount, formatDateKo, formatSignedPercent, formatWon, formatWonShort } from "@/lib/format";
 import { PRIZE_RANKS, RANK_RULES } from "@/lib/lotto/ranks";
 import type { Match, SimulationResult, Win } from "@/lib/lotto/simulator";
@@ -8,13 +9,15 @@ const LISTED_LOWEST_RANK = 4;
 
 export function SimulationReport({ result }: { result: SimulationResult }) {
   if (result.games === 0) {
-    return <p className="rounded-lg bg-zinc-50 p-4 text-sm text-zinc-600">선택한 기간에 추첨된 회차가 없습니다.</p>;
+    return <p className="rounded-card bg-white p-5 text-sm text-zinc-600">선택한 기간에 추첨된 회차가 없습니다.</p>;
   }
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 lg:space-y-5">
       <Summary result={result} />
-      <RankTable result={result} />
-      <ClosestMisses matches={result.closest} ticket={result.ticket} />
+      <div className="grid items-start gap-4 xl:grid-cols-2 lg:gap-5">
+        <RankTable result={result} />
+        <ClosestMisses matches={result.closest} ticket={result.ticket} />
+      </div>
       <WinList wins={result.wins} />
     </div>
   );
@@ -23,7 +26,7 @@ export function SimulationReport({ result }: { result: SimulationResult }) {
 function Summary({ result }: { result: SimulationResult }) {
   const profit = result.totalPrize - result.spent;
   return (
-    <section aria-label="요약" className="rounded-2xl bg-zinc-900 p-5 text-white">
+    <section aria-label="요약" className="rounded-card bg-ink p-5 text-white lg:p-7">
       <p className="text-sm text-zinc-300">
         {result.fromRound}회~{result.toRound}회, {formatCount(result.games)}주 동안 매주 1,000원씩
       </p>
@@ -57,10 +60,10 @@ function RankTable({ result }: { result: SimulationResult }) {
   const prizeSum = (rank: number) =>
     result.wins.filter((w) => w.rank === rank).reduce((sum, w) => sum + (w.prize ?? 0), 0);
   return (
-    <section>
-      <h2 className="mb-2 text-lg font-bold">등수별 당첨</h2>
+    <Card>
+      <CardTitle title="등수별 당첨" />
       <table className="w-full text-sm">
-        <thead className="border-b border-zinc-200 text-left text-zinc-500">
+        <thead className="border-b border-line text-left text-[13px] text-zinc-500">
           <tr>
             <th className="py-2 font-medium">등수</th>
             <th className="py-2 font-medium">조건</th>
@@ -84,18 +87,18 @@ function RankTable({ result }: { result: SimulationResult }) {
           </tr>
         </tbody>
       </table>
-    </section>
+    </Card>
   );
 }
 
 function ClosestMisses({ matches, ticket }: { matches: Match[]; ticket: number[] }) {
   if (!matches.length) return null;
   return (
-    <section>
-      <h2 className="mb-2 text-lg font-bold">가장 아깝게 놓친 회차</h2>
+    <Card>
+      <CardTitle title="가장 아깝게 놓친 회차" />
       <ul className="space-y-2">
         {matches.map((m) => (
-          <li key={m.round} className="rounded-lg border border-zinc-200 p-3">
+          <li key={m.round} className="rounded-2xl bg-canvas p-3">
             <div className="mb-2 flex items-baseline justify-between text-sm">
               <Link href={`/round/${m.round}`} className="font-semibold underline-offset-2 hover:underline">
                 {m.round}회
@@ -108,7 +111,7 @@ function ClosestMisses({ matches, ticket }: { matches: Match[]; ticket: number[]
           </li>
         ))}
       </ul>
-    </section>
+    </Card>
   );
 }
 
@@ -116,8 +119,8 @@ function WinList({ wins }: { wins: Win[] }) {
   const listed = wins.filter((w) => w.rank <= LISTED_LOWEST_RANK);
   if (!listed.length) return null;
   return (
-    <section>
-      <h2 className="mb-2 text-lg font-bold">당첨 내역 (1~{LISTED_LOWEST_RANK}등)</h2>
+    <Card>
+      <CardTitle title={`당첨 내역 (1~${LISTED_LOWEST_RANK}등)`} />
       <ul className="divide-y divide-zinc-100 text-sm">
         {listed.map((w) => (
           <li key={w.round} className="flex justify-between py-2">
@@ -130,6 +133,6 @@ function WinList({ wins }: { wins: Win[] }) {
           </li>
         ))}
       </ul>
-    </section>
+    </Card>
   );
 }

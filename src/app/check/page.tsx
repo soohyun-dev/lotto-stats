@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { pageMetadata } from "@/lib/metadata";
 import { AdSlot } from "@/components/AdSlot";
 import { TicketHistoryChecker } from "@/components/check/TicketHistoryChecker";
@@ -13,14 +14,12 @@ export const metadata: Metadata = pageMetadata({
 
 export default function CheckPage() {
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-extrabold">내 번호, 1등 된 적 있을까?</h1>
-        <p className="mt-2 text-sm text-zinc-600">
-          1회부터 {latestDraw.round}회까지 같은 조합이 1등이나 2등에 당첨된 회차를 찾아 줍니다. 입력한 번호는 저장되지
-          않습니다.
-        </p>
-      </header>
+    <div className="space-y-4 lg:space-y-5">
+      <PageHeader
+        eyebrow="분석"
+        title="내 번호, 1등 된 적 있을까?"
+        description={`1회부터 ${latestDraw.round}회까지 같은 조합이 1등이나 2등에 당첨된 회차를 찾아 줍니다. 입력한 번호는 저장되지 않습니다.`}
+      />
       <TicketHistoryChecker />
       <AdSlot name="check-bottom" />
     </div>

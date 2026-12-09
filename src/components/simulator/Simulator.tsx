@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { FunDisclaimer } from "@/components/FunDisclaimer";
 import { NumberPicker, TICKET_SIZE } from "@/components/NumberPicker";
+import { ResultPlaceholder } from "@/components/ui/ResultPlaceholder";
 import { encodeShare, isValidTicket, periodLabel, periodStartRound, simulate, type Period } from "@/lib/lotto/simulator";
 import { useDraws } from "@/lib/lotto/useDraws";
 import { pickRandomNumbers } from "@/lib/random";
@@ -33,17 +34,17 @@ export function Simulator({ latestYear, initialTicket = [], initialPeriod = { ki
   useShareUrl(sharePath);
 
   return (
-    <div className="space-y-6">
-      <section className="space-y-4 rounded-2xl border border-zinc-200 p-4">
+    <div className="grid items-start gap-4 lg:grid-cols-[minmax(340px,420px)_1fr] lg:gap-5">
+      <section className="rounded-card space-y-5 bg-white p-5 lg:sticky lg:top-6 lg:p-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-zinc-700">
+          <h2 className="text-[17px] font-bold">
             번호 {ticket.length}/{TICKET_SIZE}
           </h2>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => setTicket(pickRandomNumbers())}
-              className="rounded-full bg-zinc-900 px-3 py-1.5 text-sm font-semibold text-white"
+              className="press rounded-full bg-ink px-3.5 py-2 text-sm font-semibold text-white"
             >
               자동 선택
             </button>
@@ -86,12 +87,16 @@ function ResultArea({
   children: React.ReactNode;
 }) {
   if (!isComplete) {
-    return <p className="text-center text-sm text-zinc-500">번호 6개를 고르면 결과가 바로 나옵니다.</p>;
+    return <ResultPlaceholder text="번호 6개를 고르면 결과가 바로 나옵니다." />;
   }
   if (isLoading) {
-    return <p className="text-center text-sm text-zinc-500">당첨 기록을 불러오는 중…</p>;
+    return <ResultPlaceholder text="당첨 기록을 불러오는 중…" />;
   }
-  return <section aria-live="polite">{children}</section>;
+  return (
+    <section aria-live="polite" className="min-w-0 space-y-4">
+      {children}
+    </section>
+  );
 }
 
 /** 결과가 있으면 주소창을 공유 주소로 바꿔 새로고침·복사해도 같은 결과가 나오게 한다 */

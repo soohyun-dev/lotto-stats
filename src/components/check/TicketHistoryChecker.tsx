@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BallRow } from "@/components/LottoBall";
+import { Card, CardTitle } from "@/components/ui/Card";
+import { ResultPlaceholder } from "@/components/ui/ResultPlaceholder";
 import { NumberPicker, TICKET_SIZE } from "@/components/NumberPicker";
 import { formatDateKo, formatWon } from "@/lib/format";
 import { encodeShare, isValidTicket, simulate, topPrizeHistory, type Match, type Win } from "@/lib/lotto/simulator";
@@ -19,10 +21,10 @@ export function TicketHistoryChecker() {
   );
 
   return (
-    <div className="space-y-6">
-      <section className="space-y-3 rounded-2xl border border-zinc-200 p-4">
+    <div className="grid items-start gap-4 lg:grid-cols-[minmax(340px,420px)_1fr] lg:gap-5">
+      <section className="rounded-card space-y-4 bg-white p-5 lg:sticky lg:top-6 lg:p-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-zinc-700">
+          <h2 className="text-[17px] font-bold">
             번호 {ticket.length}/{TICKET_SIZE}
           </h2>
           <button type="button" onClick={() => setTicket([])} className="chip press">
@@ -32,8 +34,8 @@ export function TicketHistoryChecker() {
         <NumberPicker selected={ticket} onChange={setTicket} />
       </section>
 
-      {!isComplete && <p className="text-center text-sm text-zinc-500">번호 6개를 고르면 바로 확인합니다.</p>}
-      {isComplete && !result && <p className="text-center text-sm text-zinc-500">당첨 기록을 불러오는 중…</p>}
+      {!isComplete && <ResultPlaceholder text="번호 6개를 고르면 바로 확인합니다." />}
+      {isComplete && !result && <ResultPlaceholder text="당첨 기록을 불러오는 중…" />}
       {result && (
         <CheckResult
           ticket={result.ticket}
@@ -55,10 +57,10 @@ interface CheckResultProps {
 
 function CheckResult({ ticket, wins, closest, totalRounds }: CheckResultProps) {
   return (
-    <section aria-live="polite" className="space-y-4">
+    <section aria-live="polite" className="min-w-0 space-y-4">
       {wins.length ? (
-        <>
-          <h2 className="text-lg font-bold">이 번호가 1·2등이었던 회차 {wins.length}번</h2>
+        <Card>
+          <CardTitle title={`이 번호가 1·2등이었던 회차 ${wins.length}번`} />
           <ul className="divide-y divide-zinc-100 text-sm">
             {wins.map((w) => (
               <li key={w.round} className="flex justify-between py-2">
@@ -71,15 +73,15 @@ function CheckResult({ ticket, wins, closest, totalRounds }: CheckResultProps) {
               </li>
             ))}
           </ul>
-        </>
+        </Card>
       ) : (
-        <p className="rounded-xl bg-zinc-50 p-4 text-sm">
+        <p className="rounded-card bg-white p-5 text-[15px]">
           1회~{totalRounds}회 중 이 번호가 <strong>1등이나 2등이었던 적은 없습니다.</strong>
         </p>
       )}
       {closest && <ClosestMatch match={closest} ticket={ticket} />}
-      <Link href={`/simulator/${encodeShare(ticket, { kind: "all" })}`} className="block text-sm underline">
-        이 번호로 1회부터 샀다면 얼마를 벌었을까? →
+      <Link href={`/simulator/${encodeShare(ticket, { kind: "all" })}`} className="press rounded-card block bg-ink p-5 font-bold text-white">
+        이 번호로 1회부터 샀다면 얼마를 벌었을까? ›
       </Link>
     </section>
   );
@@ -87,7 +89,7 @@ function CheckResult({ ticket, wins, closest, totalRounds }: CheckResultProps) {
 
 function ClosestMatch({ match, ticket }: { match: Match; ticket: number[] }) {
   return (
-    <div className="rounded-lg border border-zinc-200 p-3">
+    <div className="rounded-card bg-white p-5">
       <p className="mb-2 text-sm">
         가장 많이 맞춘 회차:{" "}
         <Link href={`/round/${match.round}`} className="font-semibold underline">

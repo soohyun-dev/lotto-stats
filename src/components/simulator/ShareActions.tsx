@@ -31,13 +31,13 @@ export function ShareActions({ sharePath, title }: ShareActionsProps) {
 
   return (
     <div className="flex flex-wrap gap-2">
-      <button type="button" onClick={share} className="rounded-full bg-zinc-900 px-4 py-2 text-sm font-semibold text-white">
+      <button type="button" onClick={share} className="press rounded-full bg-brand-strong px-4 py-2 text-sm font-semibold text-white">
         {copied ? "링크를 복사했어요" : "결과 공유하기"}
       </button>
       <a
         href={`${sharePath}/opengraph-image`}
         download="lotto-simulator.png"
-        className="chip press px-4"
+        className="chip press bg-white px-4"
       >
         이미지 카드 저장
       </a>

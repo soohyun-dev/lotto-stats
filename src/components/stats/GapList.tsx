@@ -10,7 +10,7 @@ export function GapList({ gaps }: { gaps: NumberGap[] }) {
         <li key={g.number}>
           <Link
             href={`/number/${g.number}`}
-            className="flex items-center gap-2 rounded-lg border border-zinc-200 px-3 py-2 hover:bg-zinc-50"
+            className="press flex items-center gap-2 rounded-2xl bg-canvas px-3 py-2 hover:bg-zinc-200"
           >
             <LottoBall number={g.number} size="sm" />
             <span className="text-sm">

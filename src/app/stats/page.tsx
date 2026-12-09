@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
+import { Card, CardTitle } from "@/components/ui/Card";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { AdSlot } from "@/components/AdSlot";
 import { GapList } from "@/components/stats/GapList";
 import { StatsDashboard } from "@/components/stats/StatsDashboard";
@@ -22,26 +24,24 @@ export default function StatsPage() {
   const longestGaps = gaps(draws).slice(0, GAP_LIMIT);
 
   return (
-    <div className="space-y-8">
-      <header>
-        <h1 className="text-2xl font-extrabold">로또 번호 통계</h1>
-        <p className="mt-2 text-sm text-zinc-600">
-          1회부터 {latestDraw.round}회까지의 당첨번호로 계산했습니다. 지난 결과일 뿐 다음 회차 당첨 확률은 모든 번호가
-          같습니다.
-        </p>
-      </header>
+    <div className="space-y-4 lg:space-y-5">
+      <PageHeader
+        eyebrow="분석"
+        title="로또 번호 통계"
+        description={`1회부터 ${latestDraw.round}회까지의 당첨번호로 계산했습니다. 지난 결과일 뿐 다음 회차 당첨 확률은 모든 번호가 같습니다.`}
+      />
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-bold">오래 안 나온 번호</h2>
-        <p className="text-sm text-zinc-500">마지막으로 나온 뒤 지난 회차 수 ({latestDraw.round}회 기준)</p>
+      <Card>
+        <CardTitle title="오래 안 나온 번호" />
+        <p className="-mt-2 mb-3 text-sm text-zinc-500">마지막으로 나온 뒤 지난 회차 수 ({latestDraw.round}회 기준)</p>
         <GapList gaps={longestGaps} />
-      </section>
+      </Card>
 
       <AdSlot name="stats-middle" />
 
       <StatsDashboard periods={periods} />
 
-      <p className="text-sm">
+      <p className="text-sm text-zinc-600">
         번호 하나를 자세히 보려면 위 번호를 누르세요. 내 번호의 과거 성적은{" "}
         <Link href="/simulator" className="underline">
           시뮬레이터

@@ -1,9 +1,9 @@
-/** 시리즈가 하나인 차트용 색 (dataviz 기본 팔레트 1번, 밝은 화면) */
+/** 시리즈가 하나인 차트용 색 (사이트 기준 색에 맞춤) */
 export const CHART_THEME = {
   series: "#3182f6",
-  grid: "#e4e4e7",
-  axisText: "#71717a",
-  textPrimary: "#18181b",
+  grid: "#e5e8eb",
+  axisText: "#6b7684",
+  textPrimary: "#191f28",
   surface: "#ffffff",
   barRadius: 4,
 } as const;
