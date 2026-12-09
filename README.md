@@ -35,7 +35,7 @@ npm install
 npm run dev          # http://localhost:3000
 npm test             # 단위 테스트
 npm run lint
-npm run build        # 정적 생성 (회차·번호·꿈 페이지 전부)
+npm run build        # 정적 생성 (최근 100회차·번호·꿈 페이지, 나머지 회차는 첫 방문 때 생성해 캐시)
 ```
 
 ## 데이터
