@@ -18,7 +18,7 @@ export default function CheckPage() {
       <PageHeader
         eyebrow="분석"
         title="내 번호, 1등 된 적 있을까?"
-        description={`1회부터 ${latestDraw.round}회까지 같은 조합이 1등이나 2등에 당첨된 회차를 찾아 줍니다. 입력한 번호는 저장되지 않습니다.`}
+        description={`1회부터 ${latestDraw.round}회까지 같은 조합이 1등이나 2등에 당첨된 회차를 찾아 줍니다. 입력한 번호는 "내 번호에 저장"을 누를 때만 이 기기에 남습니다.`}
       />
       <TicketHistoryChecker />
       <AdSlot name="check-bottom" />

@@ -8,6 +8,7 @@ import { ResultPlaceholder } from "@/components/ui/ResultPlaceholder";
 import { InputPanel, SplitLayout } from "@/components/ui/SplitLayout";
 import { BallRow } from "@/components/LottoBall";
 import { NumberLinks } from "@/components/NumberLinks";
+import { SaveTicketButton } from "@/components/myNumbers/SaveTicketButton";
 import { SelectField } from "@/components/SelectField";
 import {
   generateCombos,
@@ -149,12 +150,15 @@ function GeneratedCombos({ result }: { result: GeneratorResult }) {
               {String.fromCharCode(65 + i)}
             </span>
             <BallRow numbers={combo} />
-            <Link
-              href={`/simulator/${encodeShare(combo, { kind: "all" })}`}
-              className="ml-auto text-xs text-zinc-500 underline"
-            >
-              1회부터 샀다면?
-            </Link>
+            <span className="ml-auto flex gap-3">
+              <Link
+                href={`/simulator/${encodeShare(combo, { kind: "all" })}`}
+                className="text-xs text-zinc-500 underline"
+              >
+                1회부터 샀다면?
+              </Link>
+              <SaveTicketButton numbers={combo} variant="link" />
+            </span>
           </li>
         ))}
       </ol>
