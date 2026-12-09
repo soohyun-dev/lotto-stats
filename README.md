@@ -106,9 +106,11 @@ GitHub 알림이 옵니다. 사이트는 기존 데이터로 계속 동작합니
 ## 설정 위치
 
 - 세율·비과세 기준: `src/config/tax.ts` (동행복권 당첨자 안내 기준)
-- 꿈해몽 데이터: `src/data/dreams.ts` — 항목을 추가하면 페이지와 사이트맵이 늘어납니다
+- 꿈해몽 데이터: `src/data/dreams.ts` — 항목을 추가하면 페이지와 사이트맵이 늘어납니다 (아이콘도 함께 지정, 빠지면 테스트 실패)
 - 사이트 이름·메뉴·면책 문구: `src/lib/site.ts`
 
 ## 라이선스
 
 - OG 이미지용 폰트: Noto Sans KR (SIL Open Font License 1.1, `assets/fonts/OFL.txt`)
+- 꿈해몽 아이콘: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT, `public/icons/LICENSE-fluentui-emoji.txt`).
+  `npm run icons:dreams` 로 다시 받을 수 있고, 꿈을 추가하면 `scripts/fetch-dream-icons.ts` 에 아이콘 이름을 함께 넣습니다.

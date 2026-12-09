@@ -9,6 +9,7 @@
     "lint": "eslint",
     "fetch:full": "tsx scripts/fetch-lotto.ts full",
     "fetch:update": "tsx scripts/fetch-lotto.ts update",
+    "icons:dreams": "tsx scripts/fetch-dream-icons.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },

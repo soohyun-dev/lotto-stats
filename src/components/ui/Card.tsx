@@ -17,12 +17,17 @@ interface CardTitleProps {
   /** 오른쪽 "더보기" 링크 */
   action?: { href: string; label: string };
   as?: "h2" | "h3";
+  /** 제목 앞 아이콘 */
+  icon?: ReactNode;
 }
 
-export function CardTitle({ title, action, as: Heading = "h2" }: CardTitleProps) {
+export function CardTitle({ title, action, as: Heading = "h2", icon }: CardTitleProps) {
   return (
     <div className="mb-4 flex items-center justify-between gap-3">
-      <Heading className="text-[17px] font-bold">{title}</Heading>
+      <Heading className="flex items-center gap-2 text-[17px] font-bold">
+        {icon}
+        {title}
+      </Heading>
       {action && (
         <Link href={action.href} className="press shrink-0 text-sm font-semibold text-zinc-500 hover:text-ink">
           {action.label} ›

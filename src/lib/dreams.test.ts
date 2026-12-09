@@ -1,6 +1,8 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { DREAM_CATEGORIES, DREAMS } from "@/data/dreams";
-import { dreamNumbers, dreamsByCategory, findDream, relatedDreams } from "./dreams";
+import { categoryIconPath, dreamIconPath, dreamNumbers, dreamsByCategory, findDream, relatedDreams } from "./dreams";
 import { isValidTicket } from "./lotto/simulator";
 
 describe("꿈 데이터", () => {
@@ -42,4 +44,14 @@ describe("dreams 모듈", () => {
     expect(related.every((d) => d.category === "animal" && d.slug !== "pig")).toBe(true);
   });
   it("없는 꿈", () => expect(findDream("nope")).toBeUndefined());
+});
+
+describe("꿈 아이콘", () => {
+  it("모든 꿈과 분류에 아이콘 파일이 있다", () => {
+    const missing = [
+      ...DREAMS.map((d) => dreamIconPath(d.slug)),
+      ...DREAM_CATEGORIES.map((c) => categoryIconPath(c.key)),
+    ].filter((p) => !existsSync(path.join(process.cwd(), "public", p)));
+    expect(missing).toEqual([]);
+  });
 });

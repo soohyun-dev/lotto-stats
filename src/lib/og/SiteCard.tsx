@@ -10,10 +10,14 @@ interface SiteCardProps {
   subtitle?: string;
   numbers?: readonly number[];
   bonus?: number;
+  /** 오른쪽 위에 크게 둘 아이콘 (data URI) */
+  icon?: string;
 }
 
+const ICON_SIZE = 220;
+
 /** 사이트 공통 OG 카드: 제목 + (선택) 번호 공 */
-export function SiteCard({ eyebrow = SITE_NAME, title, subtitle, numbers, bonus }: SiteCardProps) {
+export function SiteCard({ eyebrow = SITE_NAME, title, subtitle, numbers, bonus, icon }: SiteCardProps) {
   return (
     <div
       style={{
@@ -26,8 +30,13 @@ export function SiteCard({ eyebrow = SITE_NAME, title, subtitle, numbers, bonus 
         background: COLORS.background,
         color: "white",
         fontFamily: "NotoSansKR",
+        position: "relative",
       }}
     >
+      {icon && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={icon} width={ICON_SIZE} height={ICON_SIZE} alt="" style={{ position: "absolute", top: 70, right: 80 }} />
+      )}
       <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 36, color: COLORS.muted }}>
         {/* satori(ImageResponse) 는 next/image 를 지원하지 않아 img 를 쓴다 */}
         {/* eslint-disable-next-line @next/next/no-img-element */}

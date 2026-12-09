@@ -25,3 +25,7 @@ export function dreamsByCategory(): { key: DreamCategoryKey; label: string; drea
 export function relatedDreams(dream: Dream, limit = RELATED_LIMIT): Dream[] {
   return DREAMS.filter((d) => d.category === dream.category && d.slug !== dream.slug).slice(0, limit);
 }
+
+/** 꿈 아이콘 경로 (Fluent Emoji, scripts/fetch-dream-icons.ts 로 받아 public 에 둠) */
+export const dreamIconPath = (slug: string) => `/icons/dreams/${slug}.svg`;
+export const categoryIconPath = (key: DreamCategoryKey) => `/icons/dream-categories/${key}.svg`;

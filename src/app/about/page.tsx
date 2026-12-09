@@ -57,6 +57,19 @@ export default function AboutPage() {
         </p>
       </DocSection>
 
+      <DocSection title="사용한 자료">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            꿈해몽 아이콘:{" "}
+            <a href="https://github.com/microsoft/fluentui-emoji" className="underline" rel="noopener noreferrer" target="_blank">
+              Microsoft Fluent Emoji
+            </a>{" "}
+            (MIT 라이선스)
+          </li>
+          <li>글꼴: Pretendard, 공유 이미지용 Noto Sans KR (SIL Open Font License)</li>
+        </ul>
+      </DocSection>
+
       <DocSection title="면책">
         <p>
           번호 추천, 꿈해몽, 오늘의 번호, 조건 추천 등 모든 추천 기능은 {FUN_DISCLAIMER} 로또는 매 회차 모든 번호 조합의 당첨

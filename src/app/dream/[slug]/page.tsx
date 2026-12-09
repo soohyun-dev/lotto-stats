@@ -4,17 +4,13 @@ import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FunDisclaimer } from "@/components/FunDisclaimer";
+import { EmojiIcon } from "@/components/dream/EmojiIcon";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
 import { NumberLinks } from "@/components/NumberLinks";
 import { DREAMS, type Dream } from "@/data/dreams";
-import {
-  categoryLabel,
-  dreamNumbers,
-  findDream,
-  relatedDreams,
-} from "@/lib/dreams";
+import { categoryLabel, dreamIconPath, dreamNumbers, findDream, relatedDreams } from "@/lib/dreams";
 import { encodeShare } from "@/lib/lotto/simulator";
 import { pageMetadata } from "@/lib/metadata";
 import { articleJsonLd } from "@/lib/structuredData";
@@ -60,6 +56,11 @@ export default async function DreamPage({
         eyebrow={`${categoryLabel(dream.category)} 꿈`}
         title={`${dream.name} 해몽과 로또번호`}
         description={dream.summary}
+        leading={
+          <span className="rounded-card grid h-20 w-20 shrink-0 place-items-center bg-white lg:h-24 lg:w-24">
+            <EmojiIcon src={dreamIconPath(dream.slug)} size={56} className="lg:h-16 lg:w-16" />
+          </span>
+        }
       />
 
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_420px] lg:gap-5">
@@ -96,7 +97,8 @@ export default async function DreamPage({
           <ul className="flex flex-wrap gap-2">
             {related.map((d) => (
               <li key={d.slug}>
-                <Link href={`/dream/${d.slug}`} className="chip press block">
+                <Link href={`/dream/${d.slug}`} className="chip press flex items-center gap-1.5">
+                  <EmojiIcon src={dreamIconPath(d.slug)} size={20} />
                   {d.name}
                 </Link>
               </li>
