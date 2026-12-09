@@ -15,6 +15,10 @@ import { encodeShare } from "@/lib/lotto/simulator";
 import type { Draw } from "@/lib/lotto/types";
 import { pageMetadata } from "@/lib/metadata";
 import { parseRouteInt } from "@/lib/params";
+import { StoreList } from "@/components/stores/StoreList";
+import { roundStores } from "@/lib/stores/analysis";
+import { storeData } from "@/lib/stores/data";
+import { FIRST_STORE_ROUND } from "@/lib/stores/normalize";
 
 /**
  * 빌드 때는 최근 회차만 미리 만든다. 나머지 회차는 처음 방문할 때 서버에서 만들어 캐시한다.
@@ -73,6 +77,8 @@ export default async function RoundPage({ params }: PageProps<"/round/[round]">)
         </div>
       </div>
 
+      <RoundStores draw={draw} />
+
       <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
         <SimilarRounds draw={draw} />
         <Card>
@@ -130,6 +136,19 @@ function RoundAnalysis({ draw }: { draw: Draw }) {
         </Link>
         에서 볼 수 있습니다.
       </p>
+    </Card>
+  );
+}
+
+function RoundStores({ draw }: { draw: Draw }) {
+  // 판매점은 262회부터 공개되고, 1등이 없던 회차·아직 수집 전인 회차는 보여 줄 것이 없다
+  if (draw.round < FIRST_STORE_ROUND || draw.round > storeData.lastRound || draw.winners[0] === 0) return null;
+  const stores = roundStores(storeData, draw.round);
+  if (!stores.length) return null;
+  return (
+    <Card>
+      <CardTitle title={`${draw.round}회 1등 당첨 판매점`} action={{ href: "/store", label: "판매점 순위" }} />
+      <StoreList items={stores.map((s) => ({ store: s.store, headline: `${s.count}장`, methods: s.methods }))} />
     </Card>
   );
 }

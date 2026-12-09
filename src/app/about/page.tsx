@@ -6,6 +6,8 @@ import Link from "next/link";
 import { formatDateKo } from "@/lib/format";
 import { latestDraw } from "@/lib/lotto/data";
 import { FUN_DISCLAIMER, SITE_NAME } from "@/lib/site";
+import { storeData } from "@/lib/stores/data";
+import { FIRST_STORE_ROUND } from "@/lib/stores/normalize";
 
 export const metadata: Metadata = pageMetadata({
   title: "소개·데이터 출처·면책",
@@ -33,6 +35,11 @@ export default function AboutPage() {
           당첨번호와 등수별 당첨자 수·당첨금은 동행복권이 공개하는 추첨 결과를 가져와 저장합니다. 매주 토요일 밤 10시(한국
           시간)에 새 회차를 자동으로 추가하며(집계가 늦으면 일요일 오전), 현재 {latestDraw.round}회({formatDateKo(latestDraw.date)} 추첨)까지 반영되어
           있습니다.
+        </p>
+        <p>
+          1등 당첨 판매점은 동행복권이 공개하는 당첨 판매점 정보({FIRST_STORE_ROUND}회부터 공개)를 같은 시각에 함께 가져오며, 현재{" "}
+          {storeData.lastRound}회까지 반영되어 있습니다. 판매점 주소는 현재 주소이고, 도로명 주소가 없는 옛 판매점은 당첨 당시
+          주소로 표시합니다.
         </p>
         <p>자동 갱신이 실패하면 기존 데이터가 그대로 표시됩니다. 정확한 당첨 정보는 반드시 동행복권 공식 사이트에서 확인하세요.</p>
       </DocSection>

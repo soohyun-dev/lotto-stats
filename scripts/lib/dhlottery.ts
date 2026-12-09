@@ -1,5 +1,6 @@
 import https from "node:https";
 import type { RawDraw } from "../../src/lib/lotto/types";
+import type { RawStoreWin } from "../../src/lib/stores/types";
 
 const BASE = "https://www.dhlottery.co.kr/lt645";
 const HEADERS = {
@@ -111,4 +112,20 @@ export async function fetchLatest(): Promise<RawDraw> {
 /** 요청 회차 주변 약 10개 회차 */
 export async function fetchAround(round: number): Promise<RawDraw[]> {
   return extractList(await getJson(`${BASE}/selectPstLt645InfoNew.do?srchDir=center&srchLtEpsd=${round}`));
+}
+
+const STORE_URL = "https://www.dhlottery.co.kr/wnprchsplcsrch/selectLtWnShp.do";
+
+/** 한 회차의 1등 당첨 판매점(1등 한 장당 한 줄). 1등이 없던 회차는 빈 목록 */
+export async function fetchFirstPrizeStores(round: number): Promise<RawStoreWin[]> {
+  const body = (await getJson(`${STORE_URL}?srchWnShpRnk=1&srchLtEpsd=${round}&srchShpLctn=`)) as {
+    data?: { total?: unknown; list?: unknown };
+  };
+  const list = body?.data?.list;
+  if (!Array.isArray(list)) throw new Error(`${round}회 판매점 응답에 data.list 배열이 없음`);
+  if (typeof body.data?.total === "number" && body.data.total !== list.length) {
+    // 한 번에 다 주지 않는(쪽 나눔) 응답이면 빠진 판매점이 생기므로 실패시킨다
+    throw new Error(`${round}회 판매점 응답이 일부만 옴: ${list.length}/${body.data.total}`);
+  }
+  return list as RawStoreWin[];
 }
