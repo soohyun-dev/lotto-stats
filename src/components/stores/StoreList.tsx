@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Pill } from "@/components/ui/Pill";
 import { mapLink, type MethodCounts } from "@/lib/stores/analysis";
+import { isOnlineStore } from "@/lib/stores/normalize";
 import type { Store } from "@/lib/stores/types";
 
 const METHOD_LABEL: [keyof MethodCounts, string][] = [
@@ -49,7 +50,7 @@ export function StoreList({ items }: { items: StoreListItem[] }) {
             <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-zinc-500">
               <span>{methodText(item.methods)}</span>
               {item.rounds && <RoundLinks rounds={item.rounds} />}
-              {!item.store.closed && (
+              {!item.store.closed && !isOnlineStore(item.store) && (
                 <a href={mapLink(item.store)} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
                   지도<span className="sr-only">에서 {item.store.name} 보기 (새 창)</span>
                 </a>

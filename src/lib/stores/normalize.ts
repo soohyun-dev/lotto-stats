@@ -17,6 +17,14 @@ function coordinate(value: number | null, min: number, max: number): number | nu
 }
 
 export const OTHER_REGION = "기타";
+/** 동행복권 홈페이지에서 산 복권. 실제 판매점이 아니라 순위에서 빼고 따로 센다 */
+export const ONLINE_REGION = "인터넷";
+
+const ONLINE_PATTERN = /dhlottery\.co\.kr|인터넷 복권판매/;
+
+export function isOnlineStore(store: Pick<Store, "region">): boolean {
+  return store.region === ONLINE_REGION;
+}
 
 /**
  * 주소 첫 단어 → 시·도. 광주와 전남은 2026년 통합(주소 "전남광주")으로 지금 주소와 옛 주소가 섞여 있어 하나로 묶는다.
@@ -61,15 +69,17 @@ function storeAddress(raw: RawStoreWin): string {
 
 export function normalizeStore(raw: RawStoreWin): Store {
   const address = storeAddress(raw);
+  const name = clean(raw.shpNm);
+  const online = ONLINE_PATTERN.test(`${name} ${address}`);
   return {
     id: clean(raw.ltShpId),
-    name: clean(raw.shpNm),
+    name,
     address,
-    region: regionOf(address),
+    region: online ? ONLINE_REGION : regionOf(address),
     closed: clean(raw.status) === "폐점",
-    // 우리나라 범위를 벗어난 좌표는 잘못된 값으로 본다
-    lat: coordinate(raw.shpLat, 33, 39),
-    lng: coordinate(raw.shpLot, 124, 132),
+    // 인터넷 판매 좌표는 회사 위치라 쓰지 않는다. 우리나라 범위를 벗어난 좌표는 잘못된 값으로 본다
+    lat: online ? null : coordinate(raw.shpLat, 33, 39),
+    lng: online ? null : coordinate(raw.shpLot, 124, 132),
   };
 }
 

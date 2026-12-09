@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapLink, methodCounts, rankStores, regionSummaries, roundStores, storeRecords } from "./analysis";
+import { mapLink, methodCounts, onlineRecord, rankStores, regionSummaries, roundStores, storeRecords } from "./analysis";
 import type { Store, StoreDataset } from "./types";
 
 function store(id: string, region: string, extra: Partial<Store> = {}): Store {
@@ -30,6 +30,19 @@ describe("storeRecords", () => {
 
   it("지역으로 거른다", () => {
     expect(storeRecords(DATA, "부산").map((r) => r.store.id)).toEqual(["c"]);
+  });
+});
+
+describe("onlineRecord", () => {
+  it("인터넷 판매는 순위에서 빼고 따로 센다", () => {
+    const data: StoreDataset = {
+      ...DATA,
+      stores: [...DATA.stores, store("web", "인터넷", { lat: null, lng: null })],
+      wins: [...DATA.wins, { round: 1253, storeId: "web", method: "auto" }, { round: 1253, storeId: "web", method: "manual" }],
+    };
+    expect(storeRecords(data).some((r) => r.store.id === "web")).toBe(false);
+    expect(onlineRecord(data)).toMatchObject({ wins: 2, rounds: [1253] });
+    expect(onlineRecord(DATA)).toBeNull();
   });
 });
 

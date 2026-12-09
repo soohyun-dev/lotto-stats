@@ -9,7 +9,8 @@ import { Card, CardTitle } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { formatCount } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
-import { methodCounts, rankStores, regionSummaries, roundStores, storeRecords } from "@/lib/stores/analysis";
+import { methodCounts, onlineRecord, rankStores, regionSummaries, roundStores, storeRecords } from "@/lib/stores/analysis";
+import { methodText } from "@/components/stores/StoreList";
 import { storeData } from "@/lib/stores/data";
 import { FIRST_STORE_ROUND } from "@/lib/stores/normalize";
 
@@ -20,6 +21,7 @@ const topStores = rankStores(records, TOP_LIMIT);
 const regions = regionSummaries(storeData);
 const latestStores = roundStores(storeData, storeData.lastRound);
 const [champion] = topStores;
+const online = onlineRecord(storeData);
 
 export const metadata: Metadata = pageMetadata({
   title: "로또 1등 당첨 판매점 - 1등 많이 나온 곳 순위·지역별·최신 회차",
@@ -34,7 +36,7 @@ export default function StorePage() {
       <PageHeader
         eyebrow="당첨 정보"
         title="1등 당첨 판매점"
-        description={`${FIRST_STORE_ROUND}회부터 ${storeData.lastRound}회까지 1등 ${formatCount(storeData.wins.length)}장이 판매점 ${formatCount(records.length)}곳에서 나왔습니다. 1등이 많이 나온 곳, 지역별 횟수, 최신 회차 판매점을 한눈에 봅니다.`}
+        description={`${FIRST_STORE_ROUND}회부터 ${storeData.lastRound}회까지 1등 ${formatCount(storeData.wins.length)}장이 판매점 ${formatCount(records.length)}곳${online ? `과 인터넷(${formatCount(online.wins)}장)` : ""}에서 나왔습니다. 1등이 많이 나온 곳, 지역별 횟수, 최신 회차 판매점을 한눈에 봅니다.`}
       />
 
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-5">
@@ -66,6 +68,16 @@ export default function StorePage() {
             <CardTitle title="자동·수동 1등 비율" />
             <MethodTiles counts={methodCounts(storeData)} />
           </Card>
+          {online && (
+            <Card>
+              <CardTitle title="인터넷 구매 1등" />
+              <p className="num text-2xl font-bold">{formatCount(online.wins)}장</p>
+              <p className="mt-1 text-sm text-zinc-600">
+                {online.rounds[online.rounds.length - 1]}회부터 동행복권 홈페이지에서 산 복권의 1등입니다 ({methodText(online.methods)}).
+                실제 판매점이 아니라서 판매점 순위에서는 뺐습니다.
+              </p>
+            </Card>
+          )}
           <Card>
             <CardTitle title="지역별 1등 횟수" />
             <RegionBars regions={regions} />

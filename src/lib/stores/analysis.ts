@@ -1,3 +1,4 @@
+import { isOnlineStore } from "./normalize";
 import type { PickMethod, Store, StoreDataset } from "./types";
 
 export type MethodCounts = Record<PickMethod, number>;
@@ -17,13 +18,13 @@ function storeIndex(data: StoreDataset): Map<string, Store> {
   return new Map(data.stores.map((s) => [s.id, s]));
 }
 
-/** 판매점별 1등 기록. 1등 장수 → 최근 1등 회차 순 */
+/** 판매점별 1등 기록. 1등 장수 → 최근 1등 회차 순. 인터넷 판매는 실제 판매점이 아니라 뺀다(onlineRecord 로 따로) */
 export function storeRecords(data: StoreDataset, region?: string): StoreRecord[] {
   const stores = storeIndex(data);
   const records = new Map<string, StoreRecord>();
   for (const win of data.wins) {
     const store = stores.get(win.storeId);
-    if (!store || (region && store.region !== region)) continue;
+    if (!store || isOnlineStore(store) || (region && store.region !== region)) continue;
     let record = records.get(store.id);
     if (!record) {
       record = { store, wins: 0, rounds: [], methods: emptyMethods() };
@@ -34,6 +35,19 @@ export function storeRecords(data: StoreDataset, region?: string): StoreRecord[]
     if (win.method) record.methods[win.method]++;
   }
   return [...records.values()].sort((a, b) => b.wins - a.wins || b.rounds[0] - a.rounds[0]);
+}
+
+/** 인터넷(동행복권 홈페이지) 구매 1등 기록. 없으면 null */
+export function onlineRecord(data: StoreDataset): StoreRecord | null {
+  const online = data.stores.filter(isOnlineStore).map((s) => s.id);
+  if (!online.length) return null;
+  const wins = data.wins.filter((w) => online.includes(w.storeId));
+  if (!wins.length) return null;
+  const store = data.stores.find((s) => s.id === online[0])!;
+  const rounds = [...new Set(wins.map((w) => w.round))].sort((a, b) => b - a);
+  const methods = emptyMethods();
+  for (const w of wins) if (w.method) methods[w.method]++;
+  return { store, wins: wins.length, rounds, methods };
 }
 
 export interface RankedStore extends StoreRecord {
@@ -59,13 +73,14 @@ export interface RegionSummary {
   stores: number;
 }
 
-/** 시·도별 1등 장수 (많은 순) */
+/** 시·도별 1등 장수 (많은 순). 인터넷 판매는 지역이 아니라 뺀다 */
 export function regionSummaries(data: StoreDataset): RegionSummary[] {
   const stores = storeIndex(data);
   const byRegion = new Map<string, { wins: number; stores: Set<string> }>();
   for (const win of data.wins) {
-    const region = stores.get(win.storeId)?.region;
-    if (!region) continue;
+    const store = stores.get(win.storeId);
+    if (!store || isOnlineStore(store)) continue;
+    const region = store.region;
     const entry = byRegion.get(region) ?? { wins: 0, stores: new Set<string>() };
     entry.wins++;
     entry.stores.add(win.storeId);

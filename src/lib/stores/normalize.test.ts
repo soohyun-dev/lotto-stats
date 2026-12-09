@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   FIRST_STORE_ROUND,
+  ONLINE_REGION,
   OTHER_REGION,
   mergeStoreRounds,
   normalizeStore,
@@ -48,6 +49,12 @@ describe("normalizeStore", () => {
       lat: 37.602643,
       lng: 127.03919,
     });
+  });
+
+  it("인터넷 판매는 지역 '인터넷', 좌표 없음", () => {
+    expect(
+      normalizeStore(raw({ shpNm: "인터넷 복권판매사이트", rdnm: "동행복권(dhlottery.co.kr)", daddr: null })),
+    ).toMatchObject({ region: ONLINE_REGION, lat: null, lng: null });
   });
 
   it("범위를 벗어난 좌표는 버린다", () => {
