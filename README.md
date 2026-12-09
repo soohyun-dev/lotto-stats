@@ -76,6 +76,9 @@ GitHub 알림이 옵니다. 사이트는 기존 데이터로 계속 동작합니
 2. 직접 산 도메인을 연결하면 환경 변수 `NEXT_PUBLIC_SITE_URL=https://도메인` 을 넣습니다.
    넣지 않으면 Vercel 운영 도메인(`VERCEL_PROJECT_PRODUCTION_URL`)을 사이트맵·OG 주소에 씁니다.
 
+- **main 브랜치만 배포합니다.** `vercel.json` 의 `ignoreCommand` 가 다른 브랜치(PR) push 의 빌드를 건너뜁니다.
+  Hobby 플랜은 배포 저장 용량이 10GB 라 미리보기 배포까지 쌓이면 금방 찹니다. PR 검증은 GitHub Actions CI 로 합니다.
+
 ### 환경 변수
 
 | 이름 | 설명 |
