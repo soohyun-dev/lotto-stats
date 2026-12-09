@@ -4,6 +4,7 @@ const SIZE_CLASS = {
   sm: "h-7 w-7 text-xs",
   md: "h-9 w-9 text-sm",
   lg: "h-9 w-9 text-sm sm:h-11 sm:w-11 sm:text-base",
+  xl: "h-9 w-9 text-sm sm:h-12 sm:w-12 sm:text-lg lg:h-14 lg:w-14 lg:text-xl",
 } as const;
 
 interface LottoBallProps {

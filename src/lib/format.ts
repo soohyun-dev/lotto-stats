@@ -32,6 +32,22 @@ export function formatSignedPercent(ratio: number): string {
 export const formatPercent = (ratio: number) => `${(ratio * 100).toFixed(1)}%`;
 
 /** "2026-12-05" → "2026년 12월 5일" */
+const KST_DATE_TIME = new Intl.DateTimeFormat("ko-KR", {
+  timeZone: "Asia/Seoul",
+  month: "numeric",
+  day: "numeric",
+  weekday: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+/** 예: "12월 12일 (토) 22:00" (한국 시간) */
+export function formatKstDateTime(date: Date): string {
+  const part = (type: Intl.DateTimeFormatPartTypes) => KST_DATE_TIME.formatToParts(date).find((p) => p.type === type)?.value;
+  return `${part("month")}월 ${part("day")}일 (${part("weekday")}) ${part("hour")}:${part("minute")}`;
+}
+
 export function formatDateKo(isoDate: string): string {
   const [y, m, d] = isoDate.split("-").map(Number);
   return `${y}년 ${m}월 ${d}일`;

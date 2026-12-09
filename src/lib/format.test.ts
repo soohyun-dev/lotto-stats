@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDateKo, formatPercent, formatSignedPercent, formatWon, formatWonShort } from "./format";
+import { formatDateKo, formatKstDateTime, formatPercent, formatSignedPercent, formatWon, formatWonShort } from "./format";
 
 describe("format", () => {
   it("formatWon", () => expect(formatWon(1681434985)).toBe("1,681,434,985원"));
@@ -19,4 +19,11 @@ describe("format", () => {
     expect(formatPercent(0.332)).toBe("33.2%");
   });
   it("formatDateKo", () => expect(formatDateKo("2026-12-05")).toBe("2026년 12월 5일"));
+});
+
+describe("formatKstDateTime", () => {
+  it("한국 시간 요일·24시간제", () => {
+    expect(formatKstDateTime(new Date("2026-12-12T13:00:00Z"))).toBe("12월 12일 (토) 22:00");
+    expect(formatKstDateTime(new Date("2026-12-12T15:05:00Z"))).toBe("12월 13일 (일) 00:05");
+  });
 });

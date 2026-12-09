@@ -10,6 +10,8 @@
   --color-line: #e5e8eb;
   --color-canvas: #f2f4f6;
   --color-brand: #3182f6;
+  /* 흰 바탕 위 작은 글자·흰 글자 버튼 바탕용 (대비 5.4:1) */
+  --color-brand-strong: #1b64da;
   --color-brand-soft: #e8f3ff;
   --color-good: #03b26c;
   --color-bad: #f04452;
