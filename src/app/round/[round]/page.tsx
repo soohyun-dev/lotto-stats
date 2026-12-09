@@ -16,8 +16,14 @@ import type { Draw } from "@/lib/lotto/types";
 import { pageMetadata } from "@/lib/metadata";
 import { parseRouteInt } from "@/lib/params";
 
+/**
+ * 빌드 때는 최근 회차만 미리 만든다. 나머지 회차는 처음 방문할 때 서버에서 만들어 캐시한다.
+ * 전 회차(1,200개+)를 매 배포마다 만들면 배포 하나가 수백 MB 가 되어 저장 용량을 금방 채운다.
+ */
+const PRERENDERED_ROUNDS = 100;
+
 export function generateStaticParams() {
-  return draws.map((d) => ({ round: String(d.round) }));
+  return draws.slice(-PRERENDERED_ROUNDS).map((d) => ({ round: String(d.round) }));
 }
 
 function drawFromParams(round: string): Draw {
