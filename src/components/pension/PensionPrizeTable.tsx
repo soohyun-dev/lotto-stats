@@ -3,7 +3,7 @@ import { PENSION_PRIZES, prizeTotal, type PensionPrize } from "@/lib/pension/rul
 import type { PensionWinners } from "@/lib/pension/types";
 
 function prizeText(prize: PensionPrize): string {
-  if (prize.monthly) return `월 ${formatWonShort(prize.monthly.amount)} × ${prize.monthly.years}년`;
+  if (prize.monthly) return `월 ${formatWonShort(prize.monthly.amount)}`;
   return formatWon(prize.lumpSum!);
 }
 
@@ -28,11 +28,15 @@ export function PensionPrizeTable({ winners }: { winners?: PensionWinners | null
               <span className="block text-xs font-normal text-zinc-500 sm:hidden">{prize.rule}</span>
             </th>
             <td className="hidden py-3 text-zinc-500 sm:table-cell">{prize.rule}</td>
-            <td className="num py-3 text-right">
+            <td className="num py-3 pl-3 text-right whitespace-nowrap">
               {prizeText(prize)}
-              {prize.monthly && <span className="block text-xs text-zinc-500">총 {formatWonShort(prizeTotal(prize))}</span>}
+              {prize.monthly && (
+                <span className="block text-xs text-zinc-500">
+                  {prize.monthly.years}년 · 총 {formatWonShort(prizeTotal(prize))}
+                </span>
+              )}
             </td>
-            {showWinners && <td className="num py-3 text-right">{formatCount(winners![i])}매</td>}
+            {showWinners && <td className="num py-3 pl-4 text-right whitespace-nowrap">{formatCount(winners![i])}매</td>}
           </tr>
         ))}
       </tbody>
