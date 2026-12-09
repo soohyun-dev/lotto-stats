@@ -16,7 +16,7 @@ export default function NotFound() {
       <ul className="flex flex-wrap justify-center gap-2">
         {SUGGESTIONS.map((s) => (
           <li key={s.href}>
-            <Link href={s.href} className="block rounded-full border border-zinc-300 px-3 py-1.5 text-sm">
+            <Link href={s.href} className="chip press bg-white">
               {s.label}
             </Link>
           </li>

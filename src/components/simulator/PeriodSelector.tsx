@@ -38,8 +38,8 @@ export function PeriodSelector({ value, onChange, latestYear }: PeriodSelectorPr
         {options.map((option) => (
           <label
             key={option.kind}
-            className={`cursor-pointer rounded-full border px-3 py-1.5 text-sm ${
-              value.kind === option.kind ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300 text-zinc-700"
+            className={`press cursor-pointer rounded-full px-3.5 py-2 text-sm font-semibold ${
+              value.kind === option.kind ? "bg-ink text-white" : "bg-canvas text-zinc-600 hover:bg-zinc-200"
             }`}
           >
             <input
@@ -57,7 +57,7 @@ export function PeriodSelector({ value, onChange, latestYear }: PeriodSelectorPr
         <label className="flex items-center gap-2 text-sm text-zinc-700">
           태어난 해
           <select
-            className="rounded-md border border-zinc-300 px-2 py-1"
+            className="field w-auto py-2"
             value={birthYear}
             onChange={(e) => onChange({ kind: "since", year: Number(e.target.value) })}
           >

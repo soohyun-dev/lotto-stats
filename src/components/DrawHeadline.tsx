@@ -16,7 +16,7 @@ export function DrawHeadline({ draw, linkTitle = false, as: Heading = "h2" }: Dr
   return (
     <div className="space-y-3">
       <div className="flex items-baseline justify-between gap-2">
-        <Heading className="text-xl font-extrabold">
+        <Heading className="text-xl font-bold lg:text-2xl">
           {linkTitle ? (
             <Link href={`/round/${draw.round}`} className="hover:underline">
               {title}
@@ -27,7 +27,7 @@ export function DrawHeadline({ draw, linkTitle = false, as: Heading = "h2" }: Dr
         </Heading>
         <span className="text-sm text-zinc-500">{formatDateKo(draw.date)} 추첨</span>
       </div>
-      <BallRow numbers={draw.numbers} bonus={draw.bonus} size="lg" />
+      <BallRow numbers={draw.numbers} bonus={draw.bonus} size="xl" />
     </div>
   );
 }

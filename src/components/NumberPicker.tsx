@@ -36,7 +36,7 @@ export function NumberPicker({ selected, onChange, max = TICKET_SIZE }: NumberPi
             {isSelected ? (
               <LottoBall number={n} size="md" />
             ) : (
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 text-sm text-zinc-600 tabular-nums">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-canvas text-sm font-semibold text-zinc-600 tabular-nums">
                 {n}
               </span>
             )}

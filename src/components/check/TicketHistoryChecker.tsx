@@ -25,7 +25,7 @@ export function TicketHistoryChecker() {
           <h2 className="text-sm font-semibold text-zinc-700">
             번호 {ticket.length}/{TICKET_SIZE}
           </h2>
-          <button type="button" onClick={() => setTicket([])} className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm">
+          <button type="button" onClick={() => setTicket([])} className="chip press">
             초기화
           </button>
         </div>

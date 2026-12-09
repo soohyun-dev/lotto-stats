@@ -73,7 +73,7 @@ export default async function DreamPage({ params }: PageProps<"/dream/[slug]">) 
           <ul className="flex flex-wrap gap-2">
             {related.map((d) => (
               <li key={d.slug}>
-                <Link href={`/dream/${d.slug}`} className="block rounded-full border border-zinc-300 px-3 py-1.5 text-sm">
+                <Link href={`/dream/${d.slug}`} className="chip press block">
                   {d.name}
                 </Link>
               </li>

@@ -37,7 +37,7 @@ export function ShareActions({ sharePath, title }: ShareActionsProps) {
       <a
         href={`${sharePath}/opengraph-image`}
         download="lotto-simulator.png"
-        className="rounded-full border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-800"
+        className="chip press px-4"
       >
         이미지 카드 저장
       </a>

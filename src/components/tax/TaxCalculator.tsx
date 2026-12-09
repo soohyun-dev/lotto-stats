@@ -29,7 +29,7 @@ export function TaxCalculator({ presets }: { presets: PrizePreset[] }) {
               value={digits ? Number(digits).toLocaleString("ko-KR") : ""}
               onChange={(e) => setDigits(digitsOnly(e.target.value))}
               placeholder="예: 2,000,000,000"
-              className="block w-full rounded-md border border-zinc-300 px-3 py-2 text-right text-lg tabular-nums"
+              className="field num text-right text-lg font-bold"
             />
             <span className="text-zinc-600">원</span>
           </div>
@@ -40,7 +40,7 @@ export function TaxCalculator({ presets }: { presets: PrizePreset[] }) {
               key={p.label}
               type="button"
               onClick={() => setDigits(String(p.amount))}
-              className="rounded-full border border-zinc-300 px-3 py-1.5 text-xs text-zinc-700"
+              className="chip press text-xs"
             >
               {p.label}
             </button>

@@ -29,7 +29,7 @@ export default function DreamIndexPage() {
               <li key={dream.slug}>
                 <Link
                   href={`/dream/${dream.slug}`}
-                  className="block rounded-full border border-zinc-300 px-3 py-1.5 text-sm hover:bg-zinc-50"
+                  className="chip press block"
                 >
                   {dream.name}
                 </Link>

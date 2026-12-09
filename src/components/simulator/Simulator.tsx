@@ -50,7 +50,7 @@ export function Simulator({ latestYear, initialTicket = [], initialPeriod = { ki
             <button
               type="button"
               onClick={() => setTicket([])}
-              className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm text-zinc-700"
+              className="chip press"
             >
               초기화
             </button>

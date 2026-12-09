@@ -86,3 +86,13 @@ body {
     transform: none;
   }
 }
+
+/* 입력칸·셀렉트: 회색 바탕, 둥근 모서리, 포커스 때 파란 테두리 */
+@utility field {
+  @apply block w-full min-w-0 rounded-[14px] border-0 bg-canvas px-4 py-3 text-ink outline-none focus:ring-2 focus:ring-brand;
+}
+
+/* 작은 둥근 버튼·링크 */
+@utility chip {
+  @apply inline-block rounded-full bg-canvas px-3.5 py-2 text-sm font-semibold text-zinc-600 transition-colors hover:bg-zinc-200 hover:text-ink;
+}

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { DrawHeadline } from "@/components/DrawHeadline";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Card, CardTitle } from "@/components/ui/Card";
 import { BallRow } from "@/components/LottoBall";
 import { NumberLinks } from "@/components/NumberLinks";
 import { PrizeTable } from "@/components/PrizeTable";
@@ -42,31 +43,37 @@ export async function generateMetadata({ params }: PageProps<"/round/[round]">):
 export default async function RoundPage({ params }: PageProps<"/round/[round]">) {
   const draw = drawFromParams((await params).round);
   return (
-    <div className="space-y-8">
+    <div className="space-y-4 lg:space-y-5">
       <Breadcrumbs trail={[{ name: "최근 당첨번호", path: "/round" }, { name: `${draw.round}회`, path: `/round/${draw.round}` }]} />
-      <DrawHeadline draw={draw} as="h1" />
-      <RoundSummary draw={draw} />
+      <Card>
+        <DrawHeadline draw={draw} as="h1" />
+        <RoundSummary draw={draw} />
+      </Card>
 
-      <section>
-        <h2 className="mb-2 text-lg font-bold">등수별 당첨 결과</h2>
-        <PrizeTable draw={draw} />
-      </section>
+      <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
+        <Card className="lg:col-span-2">
+          <CardTitle title="등수별 당첨 결과" />
+          <PrizeTable draw={draw} />
+        </Card>
+        <div className="grid content-start gap-4 lg:gap-5">
+          <RoundAnalysis draw={draw} />
+          <Link
+            href={`/simulator/${encodeShare(draw.numbers, { kind: "all" })}`}
+            className="press rounded-card block bg-ink p-5 text-white"
+          >
+            <span className="font-bold">이 번호로 1회부터 매주 샀다면?</span>
+            <span className="mt-1 block text-sm text-zinc-300">{draw.round}회 당첨번호로 시뮬레이터 돌려보기 ›</span>
+          </Link>
+        </div>
+      </div>
 
-      <RoundAnalysis draw={draw} />
-      <SimilarRounds draw={draw} />
-
-      <section className="space-y-2">
-        <h2 className="text-lg font-bold">번호별 통계 보기</h2>
-        <NumberLinks numbers={[...draw.numbers, draw.bonus]} />
-      </section>
-
-      <Link
-        href={`/simulator/${encodeShare(draw.numbers, { kind: "all" })}`}
-        className="block rounded-2xl bg-zinc-900 p-4 text-white"
-      >
-        <span className="font-bold">이 번호로 1회부터 매주 샀다면?</span>
-        <span className="mt-1 block text-sm text-zinc-300">{draw.round}회 당첨번호로 시뮬레이터 돌려보기 →</span>
-      </Link>
+      <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
+        <SimilarRounds draw={draw} />
+        <Card>
+          <CardTitle title="번호별 통계 보기" />
+          <NumberLinks numbers={[...draw.numbers, draw.bonus]} />
+        </Card>
+      </div>
 
       <AdSlot name="round-bottom" />
       <RoundNavigation round={draw.round} />
@@ -80,7 +87,7 @@ function RoundSummary({ draw }: { draw: Draw }) {
     ? `1등은 ${winners}명이 각 ${formatWon(draw.prizes[0])}을 받았고`
     : "1등 당첨자는 없었고";
   return (
-    <p className="leading-relaxed text-zinc-700">
+    <p className="mt-5 max-w-3xl leading-relaxed text-zinc-600">
       로또 {draw.round}회는 {formatDateKo(draw.date)}에 추첨되었습니다. 당첨번호는 {draw.numbers.join(", ")}이고 보너스
       번호는 {draw.bonus}입니다. {firstPrize}, 이 회차 총 판매금액은 {formatWonShort(draw.totalSales)}입니다.
     </p>
@@ -96,24 +103,24 @@ function RoundAnalysis({ draw }: { draw: Draw }) {
     { label: "연속번호", value: profile.longestRun > 1 ? `${profile.longestRun}연속` : "없음" },
   ];
   return (
-    <section className="space-y-2">
-      <h2 className="text-lg font-bold">{draw.round}회 번호 분석</h2>
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <Card>
+      <CardTitle title={`${draw.round}회 번호 분석`} />
+      <dl className="grid grid-cols-2 gap-2">
         {facts.map((f) => (
-          <div key={f.label} className="rounded-xl bg-zinc-50 p-3">
+          <div key={f.label} className="rounded-2xl bg-canvas p-3">
             <dt className="text-xs text-zinc-500">{f.label}</dt>
             <dd className="mt-1 font-bold">{f.value}</dd>
           </div>
         ))}
       </dl>
-      <p className="text-xs text-zinc-500">
+      <p className="mt-3 text-xs text-zinc-500">
         전체 회차의 분포는{" "}
         <Link href="/stats" className="underline">
           통계
         </Link>
         에서 볼 수 있습니다.
       </p>
-    </section>
+    </Card>
   );
 }
 
@@ -121,11 +128,11 @@ function SimilarRounds({ draw }: { draw: Draw }) {
   const similar = similarDraws(draws, draw);
   if (!similar.length) return null;
   return (
-    <section className="space-y-2">
-      <h2 className="text-lg font-bold">당첨번호가 많이 겹친 회차</h2>
+    <Card>
+      <CardTitle title="당첨번호가 많이 겹친 회차" />
       <ul className="space-y-2">
         {similar.map(({ draw: other, shared }) => (
-          <li key={other.round} className="rounded-lg border border-zinc-200 p-3">
+          <li key={other.round} className="rounded-2xl bg-canvas p-3">
             <div className="mb-2 flex items-baseline justify-between text-sm">
               <Link href={`/round/${other.round}`} className="font-semibold hover:underline">
                 {other.round}회
@@ -136,7 +143,7 @@ function SimilarRounds({ draw }: { draw: Draw }) {
           </li>
         ))}
       </ul>
-    </section>
+    </Card>
   );
 }
 
@@ -146,18 +153,18 @@ function RoundNavigation({ round }: { round: number }) {
   return (
     <nav aria-label="회차 이동" className="flex justify-between text-sm">
       {hasPrev ? (
-        <Link href={`/round/${round - 1}`} className="rounded-full border border-zinc-300 px-4 py-2">
+        <Link href={`/round/${round - 1}`} className="chip press bg-white px-4">
           ← {round - 1}회
         </Link>
       ) : (
         <span />
       )}
       {hasNext ? (
-        <Link href={`/round/${round + 1}`} className="rounded-full border border-zinc-300 px-4 py-2">
+        <Link href={`/round/${round + 1}`} className="chip press bg-white px-4">
           {round + 1}회 →
         </Link>
       ) : (
-        <Link href="/" className="rounded-full border border-zinc-300 px-4 py-2">
+        <Link href="/" className="chip press bg-white px-4">
           최신 회차
         </Link>
       )}

@@ -19,20 +19,23 @@ export function RecentDraws({ draws }: { draws: Draw[] }) {
 
   return (
     <div className="space-y-4">
-      <div className="max-w-[200px]">
+      <div className="max-w-[220px]">
         <SelectField label="보기" value={count} options={SELECT_OPTIONS} onChange={setCount} />
       </div>
       <ol className="divide-y divide-zinc-100" aria-live="polite">
         {visible.map((draw) => (
-          <li key={draw.round} className="space-y-2 py-3">
-            <div className="flex items-baseline justify-between gap-2 text-sm">
-              <Link href={`/round/${draw.round}`} className="font-bold hover:underline">
-                {draw.round}회
-              </Link>
-              <span className="text-zinc-500">{formatDateKo(draw.date)}</span>
-            </div>
-            <BallRow numbers={draw.numbers} bonus={draw.bonus} size="sm" />
-            <p className="text-xs text-zinc-500">{firstPrizeText(draw)}</p>
+          <li key={draw.round}>
+            <Link
+              href={`/round/${draw.round}`}
+              className="press grid gap-2 rounded-2xl py-3 lg:grid-cols-[90px_150px_1fr_auto] lg:items-center lg:gap-4 lg:px-3 lg:hover:bg-zinc-50"
+            >
+              <span className="flex items-baseline justify-between gap-2 text-sm lg:contents">
+                <span className="font-bold">{draw.round}회</span>
+                <span className="text-zinc-500">{formatDateKo(draw.date)}</span>
+              </span>
+              <BallRow numbers={draw.numbers} bonus={draw.bonus} size="sm" />
+              <span className="num text-xs text-zinc-500 lg:text-right lg:text-sm">{firstPrizeText(draw)}</span>
+            </Link>
           </li>
         ))}
       </ol>

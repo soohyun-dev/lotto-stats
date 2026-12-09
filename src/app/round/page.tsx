@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
+import { Card } from "@/components/ui/Card";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { RECENT_COUNT_OPTIONS, RecentDraws } from "@/components/round/RecentDraws";
 import { draws, latestDraw } from "@/lib/lotto/data";
 import { pageMetadata } from "@/lib/metadata";
@@ -16,16 +18,17 @@ export const metadata: Metadata = pageMetadata({
 export default function RecentRoundsPage() {
   const recentDraws = draws.slice(-MAX_RECENT).reverse();
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-extrabold">최근 당첨번호</h1>
-        <p className="mt-2 text-sm text-zinc-600">
-          최신 {latestDraw.round}회부터 거슬러 올라가며 당첨번호를 모아 봅니다. 회차를 누르면 등수별 당첨금을 볼 수 있습니다.
-        </p>
-      </header>
-      <RecentDraws draws={recentDraws} />
+    <div className="space-y-4 lg:space-y-5">
+      <PageHeader
+        eyebrow="당첨 정보"
+        title="최근 당첨번호"
+        description={`최신 ${latestDraw.round}회부터 거슬러 올라가며 당첨번호를 모아 봅니다. 회차를 누르면 등수별 당첨금을 볼 수 있습니다.`}
+      />
+      <Card>
+        <RecentDraws draws={recentDraws} />
+      </Card>
       <AdSlot name="recent-rounds-bottom" />
-      <p className="text-sm">
+      <p className="text-sm text-zinc-600">
         번호별 출현 순위는{" "}
         <Link href="/stats" className="underline">
           통계

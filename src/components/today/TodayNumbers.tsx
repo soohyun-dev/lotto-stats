@@ -26,7 +26,7 @@ export function TodayNumbers() {
           <select
             value={mbti}
             onChange={(e) => setMbti(e.target.value as Mbti | "")}
-            className="block w-full min-w-0 rounded-md border border-zinc-300 bg-white px-3 py-2"
+            className="field"
           >
             <option value="">선택 안 함</option>
             {MBTI_TYPES.map((type) => (

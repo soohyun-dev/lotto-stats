@@ -6,7 +6,7 @@ interface BirthDateSelectProps {
   onChange: (value: BirthDateParts) => void;
 }
 
-const SELECT_CLASS = "block w-full min-w-0 rounded-md border border-zinc-300 bg-white px-2 py-2";
+const SELECT_CLASS = "field px-3";
 
 /**
  * 생년월일을 년·월·일 셀렉트로 받는다.
