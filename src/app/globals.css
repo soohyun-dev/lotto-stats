@@ -1,17 +1,52 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic",
-    "Noto Sans KR", system-ui, sans-serif;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+
+  /* 디자인 기준 색 */
+  --color-ink: #191f28;
+  --color-sub: #6b7684;
+  --color-line: #e5e8eb;
+  --color-canvas: #f2f4f6;
+  --color-brand: #3182f6;
+  --color-brand-soft: #e8f3ff;
+  --color-good: #03b26c;
+  --color-bad: #f04452;
+
+  /* 기존 zinc 클래스가 같은 회색 단계를 쓰도록 덮어쓴다 (500 이상은 흰 바탕 글자 대비 4.5:1 이상) */
+  --color-zinc-50: #f9fafb;
+  --color-zinc-100: #f2f4f6;
+  --color-zinc-200: #e5e8eb;
+  --color-zinc-300: #d1d6db;
+  --color-zinc-400: #8b95a1;
+  --color-zinc-500: #6b7684;
+  --color-zinc-600: #4e5968;
+  --color-zinc-700: #333d4b;
+  --color-zinc-800: #262d37;
+  --color-zinc-900: #191f28;
+
+  --radius-card: 22px;
+}
+
+html {
+  background: var(--color-canvas);
+  /*
+   * 모바일에서 맨 위·맨 아래를 넘겨 당기면 브라우저가 페이지 전체를 끌어당겼다 튕기는(rubber band)
+   * 동작 때문에 화면이 밀려 나간다. 페이지 바깥으로의 스크롤 연쇄를 막는다.
+   */
+  overscroll-behavior: none;
 }
 
 body {
   font-family: var(--font-sans);
   word-break: keep-all;
+  overscroll-behavior: none;
+  letter-spacing: -0.01em;
 }
 
-/* Tailwind 4 는 버튼 기본 커서가 화살표라, 누를 수 있는 요소에 손가락 커서를 준다 */
 @layer base {
+  /* Tailwind 4 는 버튼 기본 커서가 화살표라, 누를 수 있는 요소에 손가락 커서를 준다 */
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [role="tab"],
@@ -20,5 +55,32 @@ body {
   label:has(> input[type="radio"]),
   label:has(> input[type="checkbox"]) {
     cursor: pointer;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* 누르면 살짝 작아지는 반응 */
+@utility press {
+  transition:
+    transform 0.12s ease,
+    background-color 0.12s ease,
+    opacity 0.12s ease;
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active {
+    transform: none;
   }
 }
