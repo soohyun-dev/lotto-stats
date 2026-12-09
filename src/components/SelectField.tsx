@@ -12,7 +12,7 @@ export function SelectField<T extends string>({ label, value, options, onChange 
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="block w-full rounded-md border border-zinc-300 px-3 py-2"
+        className="block w-full min-w-0 rounded-md border border-zinc-300 px-3 py-2"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

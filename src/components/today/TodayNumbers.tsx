@@ -5,37 +5,28 @@ import { FunDisclaimer } from "@/components/FunDisclaimer";
 import { NumberLinks } from "@/components/NumberLinks";
 import { formatDateKo } from "@/lib/format";
 import { todayKst } from "@/lib/date";
-import { isValidBirthDate, MBTI_TYPES, todayFortune, type Mbti } from "@/lib/fortune";
-
-const MIN_BIRTH_DATE = "1920-01-01";
+import { EMPTY_BIRTH_DATE, toIsoBirthDate } from "@/lib/birthDate";
+import { MBTI_TYPES, todayFortune, type Mbti } from "@/lib/fortune";
+import { BirthDateSelect } from "./BirthDateSelect";
 
 export function TodayNumbers() {
   const today = useTodayKst();
-  const [birthDate, setBirthDate] = useState("");
+  const [birthDateParts, setBirthDateParts] = useState(EMPTY_BIRTH_DATE);
   const [mbti, setMbti] = useState<Mbti | "">("");
-  const fortune = today && isValidBirthDate(birthDate) ? todayFortune(today, { birthDate, mbti: mbti || undefined }) : null;
+  const birthDate = toIsoBirthDate(birthDateParts);
+  const fortune = today && birthDate ? todayFortune(today, { birthDate, mbti: mbti || undefined }) : null;
+  const currentYear = today ? Number(today.slice(0, 4)) : null;
 
   return (
     <div className="space-y-6">
       <form className="space-y-4 rounded-2xl border border-zinc-200 p-4" onSubmit={(e) => e.preventDefault()}>
-        <label className="block space-y-1">
-          <span className="text-sm font-semibold text-zinc-700">생년월일</span>
-          <input
-            type="date"
-            required
-            min={MIN_BIRTH_DATE}
-            max={today ?? undefined}
-            value={birthDate}
-            onChange={(e) => setBirthDate(e.target.value)}
-            className="block w-full rounded-md border border-zinc-300 px-3 py-2"
-          />
-        </label>
+        <BirthDateSelect value={birthDateParts} currentYear={currentYear} onChange={setBirthDateParts} />
         <label className="block space-y-1">
           <span className="text-sm font-semibold text-zinc-700">MBTI (선택)</span>
           <select
             value={mbti}
             onChange={(e) => setMbti(e.target.value as Mbti | "")}
-            className="block w-full rounded-md border border-zinc-300 px-3 py-2"
+            className="block w-full min-w-0 rounded-md border border-zinc-300 bg-white px-3 py-2"
           >
             <option value="">선택 안 함</option>
             {MBTI_TYPES.map((type) => (
