@@ -10,6 +10,7 @@
     "fetch:full": "tsx scripts/fetch-lotto.ts full",
     "fetch:update": "tsx scripts/fetch-lotto.ts update",
     "fetch:stores": "tsx scripts/fetch-stores.ts",
+    "fetch:pension": "tsx scripts/fetch-pension.ts",
     "icons:dreams": "tsx scripts/fetch-dream-icons.ts",
     "test": "vitest run",
     "test:watch": "vitest"

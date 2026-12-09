@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { LogoMark } from "@/components/LogoMark";
-import { BOTTOM_TABS, isActivePath, NAV_GROUPS } from "@/lib/navigation";
+import { activeNavHref, BOTTOM_TABS, NAV_GROUPS } from "@/lib/navigation";
 import { SITE_NAME } from "@/lib/site";
 import { DataStatus, type DataStatusProps } from "./DataStatus";
 import { MenuIcon, NavIcon } from "./NavIcon";
@@ -51,7 +51,7 @@ export function AppShell({ dataStatus, children }: AppShellProps) {
               <p className="px-3 pb-1.5 text-xs font-semibold text-zinc-500">{group.title}</p>
               <ul className="space-y-0.5">
                 {group.items.map((item) => {
-                  const active = isActivePath(pathname, item.href);
+                  const active = item.href === activeNavHref(pathname);
                   return (
                     <li key={item.href}>
                       <Link
@@ -109,7 +109,7 @@ function BottomTabs({ pathname, drawerOpen, onMenu }: BottomTabsProps) {
     >
       <ul className="flex px-2 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         {BOTTOM_TABS.map((item) => {
-          const active = !drawerOpen && isActivePath(pathname, item.href);
+          const active = !drawerOpen && item.href === activeNavHref(pathname);
           return (
             <li key={item.href} className="flex-1">
               <Link

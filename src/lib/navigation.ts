@@ -1,5 +1,5 @@
 export type NavIconName =
-  | "home" | "list" | "bookmark" | "compare" | "store" | "trophy" | "check" | "chart" | "simulator" | "sun" | "moon" | "sliders" | "won";
+  | "home" | "list" | "bookmark" | "compare" | "store" | "pension" | "trophy" | "check" | "chart" | "simulator" | "sun" | "moon" | "sliders" | "won";
 
 export interface NavItem {
   href: string;
@@ -35,6 +35,14 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    title: "연금복권720+",
+    items: [
+      { href: "/pension", label: "연금복권 당첨번호", icon: "pension" },
+      { href: "/pension/check", label: "연금복권 당첨 확인", icon: "check" },
+      { href: "/pension/stats", label: "연금복권 통계", icon: "chart" },
+    ],
+  },
+  {
     title: "재미로 뽑기",
     items: [
       { href: "/today", label: "오늘의 번호", icon: "sun" },
@@ -54,4 +62,12 @@ export const BOTTOM_TABS = NAV_GROUPS.flatMap((g) => g.items).filter((item) => i
 export function isActivePath(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+const ALL_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
+
+/** 현재 주소에 해당하는 메뉴 항목 하나. 여러 개가 맞으면(/pension 과 /pension/check) 가장 구체적인 것 */
+export function activeNavHref(pathname: string): string | null {
+  const matches = ALL_ITEMS.filter((item) => isActivePath(pathname, item.href));
+  return matches.reduce<string | null>((best, item) => (!best || item.href.length > best.length ? item.href : best), null);
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BOTTOM_TABS, isActivePath } from "./navigation";
+import { BOTTOM_TABS, activeNavHref, isActivePath } from "./navigation";
 
 describe("isActivePath", () => {
   it("홈은 정확히 / 만", () => {
@@ -9,6 +9,15 @@ describe("isActivePath", () => {
   it("하위 경로 포함, 접두어만 같은 경로는 제외", () => {
     expect(isActivePath("/round/1253", "/round")).toBe(true);
     expect(isActivePath("/rounds", "/round")).toBe(false);
+  });
+});
+
+describe("activeNavHref", () => {
+  it("가장 구체적인 메뉴 하나만", () => {
+    expect(activeNavHref("/pension/check")).toBe("/pension/check");
+    expect(activeNavHref("/pension/12")).toBe("/pension");
+    expect(activeNavHref("/round/1253")).toBe("/round");
+    expect(activeNavHref("/about")).toBeNull();
   });
 });
 

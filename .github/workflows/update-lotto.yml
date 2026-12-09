@@ -38,18 +38,23 @@ jobs:
         continue-on-error: true
         run: npm run fetch:stores
 
+      # 연금복권은 목요일 추첨이라 토요일이면 집계가 끝나 있다. 실패해도 로또 갱신은 진행
+      - name: 연금복권 당첨 데이터 받기
+        continue-on-error: true
+        run: npm run fetch:pension
+
       - name: 데이터 검증 (테스트)
         run: npm test
 
       - name: 바뀐 데이터 커밋
         run: |
-          if git diff --quiet -- data/lotto.json data/stores.json; then
+          if git diff --quiet -- data/lotto.json data/stores.json data/pension.json; then
             echo "새 회차 없음"
             exit 0
           fi
           latest=$(node -e 'const d=require("./data/lotto.json"); console.log(d[d.length-1].round)')
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/lotto.json data/stores.json
+          git add data/lotto.json data/stores.json data/pension.json
           git commit -m "data: ${latest}회 당첨 데이터 추가"
           git push

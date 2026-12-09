@@ -1,6 +1,7 @@
 import https from "node:https";
 import type { RawDraw } from "../../src/lib/lotto/types";
 import type { RawStoreWin } from "../../src/lib/stores/types";
+import type { RawPensionDraw, RawPensionRank } from "../../src/lib/pension/types";
 
 const BASE = "https://www.dhlottery.co.kr/lt645";
 const HEADERS = {
@@ -128,4 +129,22 @@ export async function fetchFirstPrizeStores(round: number): Promise<RawStoreWin[
     throw new Error(`${round}회 판매점 응답이 일부만 옴: ${list.length}/${body.data.total}`);
   }
   return list as RawStoreWin[];
+}
+
+const PENSION_BASE = "https://www.dhlottery.co.kr/pt720";
+
+/** 연금복권720+ 1회~최신 전체 당첨번호 (한 번에 온다) */
+export async function fetchPensionDraws(): Promise<RawPensionDraw[]> {
+  const body = (await getJson(`${PENSION_BASE}/selectPstPt720WnList.do`)) as { data?: { result?: unknown } };
+  const list = body?.data?.result;
+  if (!Array.isArray(list)) throw new Error("연금복권 응답에 data.result 배열이 없음");
+  return list as RawPensionDraw[];
+}
+
+/** 연금복권 한 회차의 등수별 당첨 매수 */
+export async function fetchPensionRanks(round: number): Promise<RawPensionRank[]> {
+  const body = (await getJson(`${PENSION_BASE}/selectPstPt720WnInfo.do?srchPsltEpsd=${round}`)) as { data?: { result?: unknown } };
+  const list = body?.data?.result;
+  if (!Array.isArray(list)) throw new Error(`연금복권 ${round}회 등수 응답에 data.result 배열이 없음`);
+  return list as RawPensionRank[];
 }
