@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { pageMetadata } from "@/lib/metadata";
 import { AdSlot } from "@/components/AdSlot";
 import { ComboGenerator } from "@/components/generator/ComboGenerator";
@@ -15,13 +16,16 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function GeneratorPage() {
-  const hotNumbers = frequency(draws).slice(0, HOT_NUMBER_COUNT).map((c) => c.number);
+  const hotNumbers = frequency(draws)
+    .slice(0, HOT_NUMBER_COUNT)
+    .map((c) => c.number);
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-extrabold">조건으로 번호 만들기</h1>
-        <p className="mt-2 text-sm text-zinc-600">원하는 조건을 고르면 그 조건을 모두 만족하는 조합을 무작위로 만듭니다.</p>
-      </header>
+    <div className="space-y-4 lg:space-y-5">
+      <PageHeader
+        eyebrow="재미로 뽑기"
+        title="조건으로 번호 만들기"
+        description="원하는 조건을 고르면 그 조건을 모두 만족하는 조합을 무작위로 만듭니다."
+      />
       <ComboGenerator hotNumbers={hotNumbers} />
       <AdSlot name="generator-bottom" />
     </div>

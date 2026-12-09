@@ -10,13 +10,13 @@ const SUGGESTIONS = [
 
 export default function NotFound() {
   return (
-    <div className="space-y-4 py-10 text-center">
-      <h1 className="text-2xl font-extrabold">페이지를 찾을 수 없습니다</h1>
+    <div className="rounded-card space-y-4 bg-white px-5 py-12 text-center">
+      <h1 className="text-2xl font-bold">페이지를 찾을 수 없습니다</h1>
       <p className="text-sm text-zinc-600">주소가 바뀌었거나 아직 추첨되지 않은 회차일 수 있습니다.</p>
       <ul className="flex flex-wrap justify-center gap-2">
         {SUGGESTIONS.map((s) => (
           <li key={s.href}>
-            <Link href={s.href} className="chip press bg-white">
+            <Link href={s.href} className="chip press">
               {s.label}
             </Link>
           </li>

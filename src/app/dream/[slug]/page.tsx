@@ -4,10 +4,17 @@ import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FunDisclaimer } from "@/components/FunDisclaimer";
+import { Card, CardTitle } from "@/components/ui/Card";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
 import { NumberLinks } from "@/components/NumberLinks";
 import { DREAMS, type Dream } from "@/data/dreams";
-import { categoryLabel, dreamNumbers, findDream, relatedDreams } from "@/lib/dreams";
+import {
+  categoryLabel,
+  dreamNumbers,
+  findDream,
+  relatedDreams,
+} from "@/lib/dreams";
 import { encodeShare } from "@/lib/lotto/simulator";
 import { pageMetadata } from "@/lib/metadata";
 import { articleJsonLd } from "@/lib/structuredData";
@@ -22,7 +29,9 @@ function dreamFromParams(slug: string): Dream {
   return dream;
 }
 
-export async function generateMetadata({ params }: PageProps<"/dream/[slug]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/dream/[slug]">): Promise<Metadata> {
   const dream = dreamFromParams((await params).slug);
   return pageMetadata({
     title: `${dream.name} 로또번호 해몽`,
@@ -32,44 +41,58 @@ export async function generateMetadata({ params }: PageProps<"/dream/[slug]">): 
   });
 }
 
-export default async function DreamPage({ params }: PageProps<"/dream/[slug]">) {
+export default async function DreamPage({
+  params,
+}: PageProps<"/dream/[slug]">) {
   const dream = dreamFromParams((await params).slug);
   const numbers = dreamNumbers(dream);
   const related = relatedDreams(dream);
 
   return (
-    <article className="space-y-8">
-      <header className="space-y-2">
-        <Breadcrumbs trail={[{ name: "꿈해몽", path: "/dream" }, { name: dream.name, path: `/dream/${dream.slug}` }]} />
-        <p className="text-sm text-zinc-500">{categoryLabel(dream.category)} 꿈</p>
-        <h1 className="text-2xl font-extrabold">{dream.name} 해몽과 로또번호</h1>
-        <p className="text-zinc-700">{dream.summary}</p>
-      </header>
+    <article className="space-y-4 lg:space-y-5">
+      <Breadcrumbs
+        trail={[
+          { name: "꿈해몽", path: "/dream" },
+          { name: dream.name, path: `/dream/${dream.slug}` },
+        ]}
+      />
+      <PageHeader
+        eyebrow={`${categoryLabel(dream.category)} 꿈`}
+        title={`${dream.name} 해몽과 로또번호`}
+        description={dream.summary}
+      />
 
-      <section className="space-y-2">
-        <h2 className="text-lg font-bold">{dream.name} 해몽</h2>
-        <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-zinc-800">
-          {dream.interpretation.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      </section>
+      <div className="grid items-start gap-4 lg:grid-cols-[1fr_420px] lg:gap-5">
+        <Card>
+          <CardTitle title={`${dream.name} 해몽`} />
+          <ul className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-zinc-700">
+            {dream.interpretation.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </Card>
 
-      <section className="space-y-3 rounded-2xl border border-zinc-200 p-4">
-        <h2 className="text-lg font-bold">{dream.name} 번호</h2>
-        <NumberLinks numbers={numbers} size="lg" />
-        <p className="text-xs text-zinc-500">꿈 이름으로 정해지는 번호라 언제 봐도 같습니다.</p>
-        <FunDisclaimer />
-        <Link href={`/simulator/${encodeShare(numbers, { kind: "all" })}`} className="block text-sm underline">
-          이 번호로 1회부터 샀다면? →
-        </Link>
-      </section>
+        <section className="rounded-card space-y-4 bg-ink p-5 text-white lg:sticky lg:top-6 lg:p-6">
+          <h2 className="text-[17px] font-bold">{dream.name} 번호</h2>
+          <NumberLinks numbers={numbers} size="xl" />
+          <p className="text-xs text-zinc-300">
+            꿈 이름으로 정해지는 번호라 언제 봐도 같습니다.
+          </p>
+          <FunDisclaimer />
+          <Link
+            href={`/simulator/${encodeShare(numbers, { kind: "all" })}`}
+            className="press block rounded-2xl bg-white/15 px-4 py-3 text-sm font-semibold"
+          >
+            이 번호로 1회부터 샀다면? ›
+          </Link>
+        </section>
+      </div>
 
       <AdSlot name="dream-bottom" />
 
       {related.length > 0 && (
-        <section className="space-y-2">
-          <h2 className="text-lg font-bold">다른 {categoryLabel(dream.category)} 꿈</h2>
+        <Card>
+          <CardTitle title={`다른 ${categoryLabel(dream.category)} 꿈`} />
           <ul className="flex flex-wrap gap-2">
             {related.map((d) => (
               <li key={d.slug}>
@@ -79,10 +102,14 @@ export default async function DreamPage({ params }: PageProps<"/dream/[slug]">) 
               </li>
             ))}
           </ul>
-        </section>
+        </Card>
       )}
       <JsonLd
-        data={articleJsonLd({ headline: `${dream.name} 해몽과 로또번호`, description: dream.summary, path: `/dream/${dream.slug}` })}
+        data={articleJsonLd({
+          headline: `${dream.name} 해몽과 로또번호`,
+          description: dream.summary,
+          path: `/dream/${dream.slug}`,
+        })}
       />
     </article>
   );

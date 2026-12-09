@@ -21,7 +21,7 @@ export function BirthDateSelect({ value, currentYear, onChange }: BirthDateSelec
 
   return (
     <fieldset className="space-y-1">
-      <legend className="text-sm font-semibold text-zinc-700">생년월일</legend>
+      <legend className="mb-1 text-[13px] font-semibold text-zinc-500">생년월일</legend>
       <div className="grid grid-cols-[1.4fr_1fr_1fr] gap-2">
         {fields.map(({ key, label, options }) => (
           <select

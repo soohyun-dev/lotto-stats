@@ -4,7 +4,19 @@ import { useEffect, useMemo, useState } from "react";
 import { FunDisclaimer } from "@/components/FunDisclaimer";
 import { NumberPicker, TICKET_SIZE } from "@/components/NumberPicker";
 import { ResultPlaceholder } from "@/components/ui/ResultPlaceholder";
-import { encodeShare, isValidTicket, periodLabel, periodStartRound, simulate, type Period } from "@/lib/lotto/simulator";
+import {
+  InputPanel,
+  ResultPane,
+  SplitLayout,
+} from "@/components/ui/SplitLayout";
+import {
+  encodeShare,
+  isValidTicket,
+  periodLabel,
+  periodStartRound,
+  simulate,
+  type Period,
+} from "@/lib/lotto/simulator";
 import { useDraws } from "@/lib/lotto/useDraws";
 import { pickRandomNumbers } from "@/lib/random";
 import { PeriodSelector } from "./PeriodSelector";
@@ -19,23 +31,31 @@ interface SimulatorProps {
   initialPeriod?: Period;
 }
 
-export function Simulator({ latestYear, initialTicket = [], initialPeriod = { kind: "all" } }: SimulatorProps) {
+export function Simulator({
+  latestYear,
+  initialTicket = [],
+  initialPeriod = { kind: "all" },
+}: SimulatorProps) {
   const draws = useDraws();
   const [ticket, setTicket] = useState<number[]>(initialTicket);
   const [period, setPeriod] = useState<Period>(initialPeriod);
   const isComplete = isValidTicket(ticket);
-  const sharePath = isComplete ? `${SIMULATOR_PATH}/${encodeShare(ticket, period)}` : null;
+  const sharePath = isComplete
+    ? `${SIMULATOR_PATH}/${encodeShare(ticket, period)}`
+    : null;
 
   const result = useMemo(() => {
     if (!draws || !isComplete) return null;
-    return simulate(draws, ticket, { fromRound: periodStartRound(draws, period) });
+    return simulate(draws, ticket, {
+      fromRound: periodStartRound(draws, period),
+    });
   }, [draws, isComplete, ticket, period]);
 
   useShareUrl(sharePath);
 
   return (
-    <div className="grid items-start gap-4 lg:grid-cols-[minmax(340px,420px)_1fr] lg:gap-5">
-      <section className="rounded-card space-y-5 bg-white p-5 lg:sticky lg:top-6 lg:p-6">
+    <SplitLayout>
+      <InputPanel label="번호와 기간 선택">
         <div className="flex items-center justify-between">
           <h2 className="text-[17px] font-bold">
             번호 {ticket.length}/{TICKET_SIZE}
@@ -58,9 +78,13 @@ export function Simulator({ latestYear, initialTicket = [], initialPeriod = { ki
           </div>
         </div>
         <NumberPicker selected={ticket} onChange={setTicket} />
-        <PeriodSelector value={period} onChange={setPeriod} latestYear={latestYear} />
+        <PeriodSelector
+          value={period}
+          onChange={setPeriod}
+          latestYear={latestYear}
+        />
         <FunDisclaimer />
-      </section>
+      </InputPanel>
 
       <ResultArea isComplete={isComplete} isLoading={!draws}>
         {result && sharePath && (
@@ -73,7 +97,7 @@ export function Simulator({ latestYear, initialTicket = [], initialPeriod = { ki
           </>
         )}
       </ResultArea>
-    </div>
+    </SplitLayout>
   );
 }
 
@@ -92,11 +116,7 @@ function ResultArea({
   if (isLoading) {
     return <ResultPlaceholder text="당첨 기록을 불러오는 중…" />;
   }
-  return (
-    <section aria-live="polite" className="min-w-0 space-y-4">
-      {children}
-    </section>
-  );
+  return <ResultPane>{children}</ResultPane>;
 }
 
 /** 결과가 있으면 주소창을 공유 주소로 바꿔 새로고침·복사해도 같은 결과가 나오게 한다 */

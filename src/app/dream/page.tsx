@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Card, CardTitle } from "@/components/ui/Card";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
@@ -8,36 +10,38 @@ import { dreamsByCategory } from "@/lib/dreams";
 
 export const metadata: Metadata = pageMetadata({
   title: "꿈해몽 로또번호 - 돼지꿈·용꿈·조상꿈 해몽과 번호",
-  description:
-    `돼지꿈, 용꿈, 불꿈, 조상꿈 등 ${DREAMS.length}가지 꿈의 해몽과 꿈마다 정해지는 재미용 로또 번호.`,
+  description: `돼지꿈, 용꿈, 불꿈, 조상꿈 등 ${DREAMS.length}가지 꿈의 해몽과 꿈마다 정해지는 재미용 로또 번호.`,
   path: "/dream",
 });
 
 export default function DreamIndexPage() {
   return (
-    <div className="space-y-8">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-extrabold">꿈해몽 로또번호</h1>
-        <p className="text-sm text-zinc-600">간밤에 꾼 꿈을 골라 보세요. 전해 내려오는 해몽과 꿈마다 정해진 번호를 보여 드립니다.</p>
-        <FunDisclaimer />
-      </header>
-      {dreamsByCategory().map((category) => (
-        <section key={category.key} className="space-y-2">
-          <h2 className="text-lg font-bold">{category.label}</h2>
-          <ul className="flex flex-wrap gap-2">
-            {category.dreams.map((dream) => (
-              <li key={dream.slug}>
-                <Link
-                  href={`/dream/${dream.slug}`}
-                  className="chip press block"
-                >
-                  {dream.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+    <div className="space-y-4 lg:space-y-5">
+      <PageHeader
+        eyebrow="재미로 뽑기"
+        title="꿈해몽 로또번호"
+        description="간밤에 꾼 꿈을 골라 보세요. 전해 내려오는 해몽과 꿈마다 정해진 번호를 보여 드립니다."
+        aside={<FunDisclaimer />}
+      />
+      <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3 lg:gap-5">
+        {dreamsByCategory().map((category) => (
+          <Card key={category.key}>
+            <CardTitle title={category.label} />
+            <ul className="flex flex-wrap gap-2">
+              {category.dreams.map((dream) => (
+                <li key={dream.slug}>
+                  <Link
+                    href={`/dream/${dream.slug}`}
+                    className="chip press block"
+                  >
+                    {dream.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ))}
+      </div>
       <AdSlot name="dream-index-bottom" />
     </div>
   );

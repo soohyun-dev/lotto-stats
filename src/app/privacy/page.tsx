@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { DocSection } from "@/components/ui/DocSection";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE_NAME } from "@/lib/site";
 
@@ -12,19 +14,18 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <article className="space-y-6 leading-relaxed text-zinc-800">
-      <h1 className="text-2xl font-extrabold text-zinc-900">개인정보처리방침</h1>
-      <p className="text-sm text-zinc-500">시행일: {EFFECTIVE_DATE}</p>
+    <article className="max-w-4xl space-y-4 lg:space-y-5">
+      <PageHeader eyebrow="안내" title="개인정보처리방침" description={`시행일: ${EFFECTIVE_DATE}`} />
 
-      <Section title="1. 수집하는 개인정보">
+      <DocSection title="1. 수집하는 개인정보">
         <p>
           {SITE_NAME}는 회원가입·로그인 기능이 없으며 이름, 연락처 등 개인을 식별할 수 있는 정보를 직접 수집하지 않습니다.
           시뮬레이터·오늘의 번호 등에 입력하는 번호와 생년월일은 이용자의 브라우저 안에서만 계산에 쓰이고 서버로 전송되거나
           저장되지 않습니다.
         </p>
-      </Section>
+      </DocSection>
 
-      <Section title="2. 쿠키와 광고">
+      <DocSection title="2. 쿠키와 광고">
         <p>
           이 사이트는 Google AdSense 광고를 게재할 수 있습니다. Google 등 제3자 광고 사업자는 쿠키를 사용해 이용자가 이
           사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 제공할 수 있습니다.
@@ -58,27 +59,18 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p>브라우저 설정에서 쿠키 저장을 거부할 수 있으며, 이 경우에도 사이트의 모든 기능을 이용할 수 있습니다.</p>
-      </Section>
+      </DocSection>
 
-      <Section title="3. 접속 기록">
+      <DocSection title="3. 접속 기록">
         <p>
           사이트를 호스팅하는 Vercel 은 서비스 운영과 보안을 위해 접속 IP, 브라우저 정보 등 기본 접속 기록을 일시적으로 처리할 수
           있습니다. {SITE_NAME}는 이 기록으로 개인을 식별하지 않습니다.
         </p>
-      </Section>
+      </DocSection>
 
-      <Section title="4. 방침 변경">
+      <DocSection title="4. 방침 변경">
         <p>이 방침이 바뀌면 이 페이지에 시행일과 함께 알립니다.</p>
-      </Section>
+      </DocSection>
     </article>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="space-y-2">
-      <h2 className="text-lg font-bold text-zinc-900">{title}</h2>
-      {children}
-    </section>
   );
 }

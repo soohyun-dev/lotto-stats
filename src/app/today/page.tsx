@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { pageMetadata } from "@/lib/metadata";
 import { AdSlot } from "@/components/AdSlot";
 import { TodayNumbers } from "@/components/today/TodayNumbers";
@@ -12,11 +13,12 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TodayPage() {
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-extrabold">오늘의 로또번호</h1>
-        <p className="mt-2 text-sm text-zinc-600">생년월일로 띠와 별자리를 찾고, 오늘 날짜와 함께 번호 6개를 정합니다.</p>
-      </header>
+    <div className="space-y-4 lg:space-y-5">
+      <PageHeader
+        eyebrow="재미로 뽑기"
+        title="오늘의 로또번호"
+        description="생년월일로 띠와 별자리를 찾고, 오늘 날짜와 함께 번호 6개를 정합니다."
+      />
       <TodayNumbers />
       <AdSlot name="today-bottom" />
     </div>
